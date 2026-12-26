@@ -111,7 +111,7 @@ final class Profile {
 						<p class="description" id="ran-author-signature-image-help"><?php esc_html_e( 'A photo or scan of dark ink on plain paper, or an image with a transparent background. Use a JPEG, PNG or WebP at least 600 pixels wide.', 'ran-author-signature' ); ?></p>
 						<div id="ran-author-signature-status" role="status">
 							<?php if ( null !== $image && $signature['opaque'] ) : ?>
-								<p><?php esc_html_e( 'This image has a solid background, so it appears exactly as it is. If it’s dark ink on plain paper, you can remove the background.', 'ran-author-signature' ); ?></p>
+								<div class="notice notice-info inline"><p><?php esc_html_e( 'This image has a solid background, so it appears exactly as it is. If it’s dark ink on plain paper, you can remove the background.', 'ran-author-signature' ); ?></p></div>
 							<?php endif; ?>
 						</div>
 						<button type="button" class="button hide-if-no-js" id="ran-author-signature-clear" <?php echo null === $image || ! $signature['opaque'] ? 'hidden' : ''; ?>><?php esc_html_e( 'Remove background', 'ran-author-signature' ); ?></button>

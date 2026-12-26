@@ -226,20 +226,25 @@
 	/**
 	 * Say what happened, on screen and to screen readers.
 	 *
-	 * @param {string} notice Message.
+	 * @param {string} message Message.
+	 * @param {string} type    WordPress notice type: info, success or error.
 	 */
-	const say = (notice) => {
-		status.replaceChildren(document.createElement('p'));
-		status.firstChild.textContent = notice;
+	const say = (message, type = 'info') => {
+		const notice = document.createElement('div');
+		notice.className = `notice notice-${type} inline`;
+		notice.append(document.createElement('p'));
+		notice.firstChild.textContent = message;
+		status.replaceChildren(notice);
 	};
 
 	/**
 	 * Use an image, or none, and say what happened.
 	 *
-	 * @param {?{id: number, url: string, width: number, height: number}} next   Image.
-	 * @param {string}                                                    notice Message.
+	 * @param {?{id: number, url: string, width: number, height: number}} next    Image.
+	 * @param {string}                                                    message Message.
+	 * @param {string}                                                    type    WordPress notice type.
 	 */
-	const setImage = (next, notice) => {
+	const setImage = (next, message, type) => {
 		image = next;
 		imageId.value = next ? next.id : 0;
 		choose.textContent = next
@@ -247,7 +252,7 @@
 			: __('Choose image', 'ran-author-signature');
 		remove.hidden = !next;
 		clear.hidden = !opaque.value;
-		say(notice);
+		say(message, type);
 		draw();
 	};
 
@@ -276,7 +281,8 @@
 						__(
 							'That file isn’t a JPEG, PNG or WebP image. Your signature hasn’t changed.',
 							'ran-author-signature'
-						)
+						),
+						'error'
 					);
 					return;
 				}
@@ -318,7 +324,8 @@
 					__(
 						'No dark ink found, so nothing has changed. Try a photo of dark ink on plain paper, with the paper filling the picture.',
 						'ran-author-signature'
-					)
+					),
+					'error'
 				);
 				return;
 			}
@@ -347,7 +354,8 @@
 				__(
 					'Background removed. Check the preview, then save your profile to keep it. The new image is in your Media Library, next to the original.',
 					'ran-author-signature'
-				)
+				),
+				'success'
 			);
 			choose.focus();
 		} catch (error) {
@@ -359,7 +367,8 @@
 						'ran-author-signature'
 					),
 					error.message
-				)
+				),
+				'error'
 			);
 		}
 	});
