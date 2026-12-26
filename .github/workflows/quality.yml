@@ -162,7 +162,7 @@ jobs:
                   if [[ "$release_candidate" == true ]]; then
                       matrix='{"include":[{"wordpress":"7.2","php":"8.5"}]}'
                   else
-                      matrix='{"include":[{"wordpress":"6.5","php":"8.0"},{"wordpress":"7.2","php":"8.5"}]}'
+                      matrix='{"include":[{"wordpress":"6.8","php":"8.0"},{"wordpress":"7.2","php":"8.5"}]}'
                   fi
 
                   {

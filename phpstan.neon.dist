@@ -3,6 +3,7 @@ parameters:
     phpVersion: 80000
     paths:
         - ran-author-signature.php
+        - uninstall.php
         - includes
         - blocks
         - build

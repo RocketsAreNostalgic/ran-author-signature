@@ -1,0 +1,21 @@
+# Plugin Directory artwork
+
+**RAN Author Signature technical documentation** · Rockets Are Nostalgic
+
+---
+
+WordPress.org shows these images on the plugin's directory page. Confirm the license, branding approval, and dimensions of each one before submission:
+
+- `icon.svg`, `icon-128x128.png` and `icon-256x256.png`
+- `banner-772x250.png` and `banner-1544x500.png`
+
+The banner and icon are part of a set for RAN plugins, numbered by volume. This one is `0200-06`. The background is yellow (`#f0d85a`) and the ink is dark brown (`#2a2414`). The lettering is Public Sans, which has an open license (SIL OFL 1.1). It's part of the image, so the plugin doesn't load a font. The volume number isn't a font. We drew it.
+
+The signature reads "B. Rush". It's adapted from the signature of Benjamin Rush (1746–1813), a signer of the Declaration of Independence, which is in the public domain. Add the source of the facsimile here before submission.
+
+These files go in the directory's SVN `assets/` folder. Never copy them into the plugin ZIP.
+
+## Where next
+
+- [WordPress.org deployment](../DEPLOYMENT.md): how the artwork and releases reach the directory.
+- [Release process](../../RELEASE.md): what to check before submitting to WordPress.org.

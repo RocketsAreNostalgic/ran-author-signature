@@ -7,19 +7,24 @@
 		{
 			"type": "vcs",
 			"url": "https://github.com/RocketsAreNostalgic/ran-coding-standards.git"
+		},
+		{
+			"type": "vcs",
+			"url": "https://github.com/RocketsAreNostalgic/ran-admin-shell.git"
 		}
 	],
 	"require": {
 		"php": ">=8.0"
 	},
 	"require-dev": {
-		"php-stubs/wordpress-stubs": "~6.5.0",
-		"php-stubs/wordpress-tests-stubs": "~6.5.0",
+		"php-stubs/wordpress-stubs": "~6.8.0",
+		"php-stubs/wordpress-tests-stubs": "~6.8.0",
 		"phpcompatibility/php-compatibility": "10.0.0-alpha2",
 		"phpcompatibility/phpcompatibility-paragonie": "2.0.0-alpha2",
 		"phpcompatibility/phpcompatibility-wp": "3.0.0-alpha2",
 		"phpstan/phpstan": "^2.1",
 		"phpunit/phpunit": "^9.6",
+		"ran/admin-shell": "2.2.1",
 		"rocketsarenostalgic/coding-standards": "^2.0",
 		"yoast/phpunit-polyfills": "^3.1"
 	},
@@ -29,6 +34,7 @@
 		"standards:fix": "phpcbf --standard=phpcs.xml.dist",
 		"test:integration": "phpunit --configuration phpunit.xml.dist",
 		"check": [
+			"@admin-shell:check",
 			"@lint:syntax",
 			"@standards",
 			"@test",
@@ -39,7 +45,9 @@
 			"bash tests/php-syntax-contract.sh",
 			"python3 tests/standards-contract.py",
 			"@php tests/release-changelog-contract.php"
-		]
+		],
+		"admin-shell:check": "ran-admin-shell check --config=ran-admin-shell.json --immutable",
+		"admin-shell:sync": "ran-admin-shell sync --config=ran-admin-shell.json"
 	},
 	"config": {
 		"allow-plugins": {

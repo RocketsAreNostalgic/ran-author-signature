@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3575b15c19de79a680d3c7082486e676",
+    "content-hash": "1b29813c658a042cf2cbcf62e589f1a2",
     "packages": [],
     "packages-dev": [
         {
@@ -410,16 +410,16 @@
         },
         {
             "name": "php-stubs/wordpress-stubs",
-            "version": "v6.5.7",
+            "version": "v6.8.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-stubs/wordpress-stubs.git",
-                "reference": "ef9dd5c79b84caa0d645d4da15fe1070db27c57e"
+                "reference": "abeb5a8b58fda7ac21f15ee596f302f2959a7114"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-stubs/wordpress-stubs/zipball/ef9dd5c79b84caa0d645d4da15fe1070db27c57e",
-                "reference": "ef9dd5c79b84caa0d645d4da15fe1070db27c57e",
+                "url": "https://api.github.com/repos/php-stubs/wordpress-stubs/zipball/abeb5a8b58fda7ac21f15ee596f302f2959a7114",
+                "reference": "abeb5a8b58fda7ac21f15ee596f302f2959a7114",
                 "shasum": ""
             },
             "conflict": {
@@ -455,22 +455,22 @@
             ],
             "support": {
                 "issues": "https://github.com/php-stubs/wordpress-stubs/issues",
-                "source": "https://github.com/php-stubs/wordpress-stubs/tree/v6.5.7"
+                "source": "https://github.com/php-stubs/wordpress-stubs/tree/v6.8.3"
             },
-            "time": "2025-12-02T21:20:00+00:00"
+            "time": "2025-09-30T20:58:47+00:00"
         },
         {
             "name": "php-stubs/wordpress-tests-stubs",
-            "version": "v6.5.15",
+            "version": "v6.8.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-stubs/wordpress-tests-stubs.git",
-                "reference": "f8944f58762bd0f51267f5fc03c664be60d6e9e0"
+                "reference": "fb2dae7ec2605d50259c38a14293ec160f6bdde5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-stubs/wordpress-tests-stubs/zipball/f8944f58762bd0f51267f5fc03c664be60d6e9e0",
-                "reference": "f8944f58762bd0f51267f5fc03c664be60d6e9e0",
+                "url": "https://api.github.com/repos/php-stubs/wordpress-tests-stubs/zipball/fb2dae7ec2605d50259c38a14293ec160f6bdde5",
+                "reference": "fb2dae7ec2605d50259c38a14293ec160f6bdde5",
                 "shasum": ""
             },
             "require-dev": {
@@ -495,9 +495,9 @@
             ],
             "support": {
                 "issues": "https://github.com/php-stubs/wordpress-tests-stubs/issues",
-                "source": "https://github.com/php-stubs/wordpress-tests-stubs/tree/v6.5.15"
+                "source": "https://github.com/php-stubs/wordpress-tests-stubs/tree/v6.8.13"
             },
-            "time": "2026-11-20T11:08:01+00:00"
+            "time": "2026-11-20T11:09:10+00:00"
         },
         {
             "name": "phpcompatibility/php-compatibility",
@@ -1379,6 +1379,78 @@
                 }
             ],
             "time": "2026-11-13T11:05:34+00:00"
+        },
+        {
+            "name": "ran/admin-shell",
+            "version": "v2.2.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/RocketsAreNostalgic/ran-admin-shell.git",
+                "reference": "3237692c1085852954dcb856a267de2f520483b4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/RocketsAreNostalgic/ran-admin-shell/zipball/3237692c1085852954dcb856a267de2f520483b4",
+                "reference": "3237692c1085852954dcb856a267de2f520483b4",
+                "shasum": ""
+            },
+            "require": {
+                "composer-runtime-api": "^2.2",
+                "ext-hash": "*",
+                "ext-json": "*",
+                "php": ">=8.0"
+            },
+            "require-dev": {
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.1",
+                "php-stubs/wordpress-stubs": "~6.5.0",
+                "phpcompatibility/php-compatibility": "10.0.0-alpha2",
+                "phpcompatibility/phpcompatibility-paragonie": "2.0.0-alpha2",
+                "phpcompatibility/phpcompatibility-wp": "3.0.0-alpha2",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^9.6",
+                "ran/coding-standards": "^1.0"
+            },
+            "bin": [
+                "bin/ran-admin-shell"
+            ],
+            "type": "library",
+            "scripts": {
+                "check:coverage": [
+                    "@php tools/check-coverage.php"
+                ],
+                "lint:syntax": [
+                    "@php tools/lint-syntax.php"
+                ],
+                "standards": [
+                    "phpcs -p",
+                    "phpcs --standard=phpcs-tooling.xml.dist -p"
+                ],
+                "standards:fix": [
+                    "@php tools/fix-standards.php"
+                ],
+                "test": [
+                    "phpunit --configuration phpunit.xml.dist"
+                ],
+                "check": [
+                    "@check:coverage",
+                    "@lint:syntax",
+                    "@standards",
+                    "@analyze",
+                    "@test"
+                ],
+                "analyze": [
+                    "@php vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --no-progress --memory-limit=512M"
+                ]
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Build-time admin-shell resources for Rockets Are Nostalgic WordPress plugins.",
+            "support": {
+                "source": "https://github.com/RocketsAreNostalgic/ran-admin-shell/tree/v2.2.1",
+                "issues": "https://github.com/RocketsAreNostalgic/ran-admin-shell/issues"
+            },
+            "time": "2026-12-12T09:17:33+00:00"
         },
         {
             "name": "rocketsarenostalgic/coding-standards",

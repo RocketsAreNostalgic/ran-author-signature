@@ -11,9 +11,6 @@ importers:
       '@babel/core':
         specifier: 7.29.21
         version: 7.29.21
-      '@playwright/test':
-        specifier: ^1.66.1
-        version: 1.66.1
       '@rocketsarenostalgic/quality-config':
         specifier: github:RocketsAreNostalgic/ran-quality-config#de9021daed112dff40c40756061345eaddf0dec6
         version: https://codeload.github.com/RocketsAreNostalgic/ran-quality-config/tar.gz/de9021daed112dff40c40756061345eaddf0dec6(7961a0814bd284b3a8a399a0dd592f9e)

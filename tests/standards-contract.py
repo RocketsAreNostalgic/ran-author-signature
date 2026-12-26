@@ -13,9 +13,9 @@ def require(condition, message):
 
 
 ROOT = Path(__file__).resolve().parents[1]
-with tempfile.TemporaryDirectory(prefix="cover-standards-") as directory:
+with tempfile.TemporaryDirectory(prefix="signature-standards-") as directory:
     root = Path(directory)
-    for name in ("composer.json", "phpcs.xml.dist", "ran-author-signature.php"):
+    for name in ("composer.json", "phpcs.xml.dist", "ran-author-signature.php", "uninstall.php"):
         shutil.copy2(ROOT / name, root / name)
     for name in ("includes", "tests", "scripts", "blocks"):
         shutil.copytree(ROOT / name, root / name)

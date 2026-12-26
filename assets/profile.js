@@ -12,6 +12,12 @@
 		return;
 	}
 
+	/**
+	 * Find one of the section's elements.
+	 *
+	 * @param {string} id End of its ID.
+	 * @return {?HTMLElement} Element, if this person has it.
+	 */
 	const find = (id) => document.getElementById(`ran-author-signature-${id}`);
 	const signOff = find('sign-off');
 	const name = find('name');

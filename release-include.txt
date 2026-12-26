@@ -3,6 +3,8 @@ LICENSE
 README.md
 readme.txt
 ran-author-signature.php
+uninstall.php
+assets
 blocks
 build
 includes

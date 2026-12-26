@@ -8,6 +8,4 @@ coverage/
 .phpunit.result.cache
 node_modules/
 vendor/
-test-results/
-playwright-report/
 dist/

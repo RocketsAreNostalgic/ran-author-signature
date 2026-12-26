@@ -9,8 +9,8 @@
 		"wordpress",
 		"blocks",
 		"gutenberg",
-		"video",
-		"cover",
+		"signature",
+		"author",
 		"accessibility"
 	],
 	"homepage": "https://github.com/RocketsAreNostalgic/ran-author-signature",

@@ -8,10 +8,11 @@
 	<arg value="ps"/>
 
 	<!-- Repository support policy remains local. -->
-	<config name="minimum_wp_version" value="6.5"/>
+	<config name="minimum_wp_version" value="6.8"/>
 	<config name="testVersion" value="8.0-"/>
 
 	<file>ran-author-signature.php</file>
+	<file>uninstall.php</file>
 	<file>includes</file>
 	<file>blocks</file>
 	<file>scripts</file>

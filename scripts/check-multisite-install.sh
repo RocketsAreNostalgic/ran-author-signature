@@ -23,13 +23,14 @@ fail() {
 	exit 1
 }
 
-# Render a video block and confirm that the player script was requested.
+# Render the block in a post, and confirm that it's signed by the author.
 assert_renders() {
 	# These are PHP variables, not shell variables.
 	# shellcheck disable=SC2016
 	site "$1" eval '
-		$html = do_blocks( "<!-- wp:ran/author-signature {\"videoUrl\":\"https://example.com/video.mp4\"} --><p>Network content</p><!-- /wp:ran/author-signature -->" );
-		$ok   = str_contains( $html, "is-paused" ) && str_contains( $html, "https://example.com/video.mp4" ) && wp_script_is( "ran-author-signature-view", "enqueued" );
+		$GLOBALS["post"] = get_post( wp_insert_post( array( "post_title" => "Signed", "post_author" => 1 ) ) );
+		$html = do_blocks( "<!-- wp:ran/author-signature /-->" );
+		$ok   = str_contains( $html, esc_html( get_userdata( 1 )->display_name ) );
 		exit( $ok ? 0 : 1 );
 	' || fail "The block did not render on $1."
 }

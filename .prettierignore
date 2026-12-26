@@ -1,8 +1,11 @@
 build/
 node_modules/
 vendor/
-.codex/skills/
 .agents/skills/
 *.min.css
 CHANGELOG.md
 pnpm-lock.yaml
+assets/ran-admin-shell.css
+assets/ran-author-signature-ui.css
+assets/ran-author-signature-ui.json
+includes/generated/

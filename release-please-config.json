@@ -3,7 +3,6 @@
 	"always-update": true,
 	"draft": true,
 	"force-tag-creation": true,
-	"bootstrap-sha": "c1c4423bd4043b9c05d0bd80cc9689da08c2f955",
 	"packages": {
 		".": {
 			"release-type": "php",

@@ -123,7 +123,7 @@ msgstr ""
 #. translators: %s: author's name.
 #: includes/Profile.php:93
 #: includes/Signature.php:127
-#: assets/profile.js:45
+#: assets/profile.js:51
 #, php-format,js-format
 msgid "Signature of %s"
 msgstr ""
@@ -133,12 +133,12 @@ msgid "Signature image"
 msgstr ""
 
 #: includes/Profile.php:109
-#: assets/profile.js:129
+#: assets/profile.js:135
 msgid "Choose image"
 msgstr ""
 
 #: includes/Profile.php:109
-#: assets/profile.js:128
+#: assets/profile.js:134
 msgid "Replace image"
 msgstr ""
 
@@ -151,7 +151,7 @@ msgid "A PNG or WebP with a transparent background, at least 600 pixels wide."
 msgstr ""
 
 #: includes/Profile.php:114
-#: assets/profile.js:170
+#: assets/profile.js:176
 msgid "This image has a solid background, so it appears exactly as it is. For a signature that matches your text, use one with a transparent background."
 msgstr ""
 
@@ -176,23 +176,23 @@ msgstr ""
 msgid "Signature"
 msgstr ""
 
-#: assets/profile.js:149
+#: assets/profile.js:155
 msgid "Choose your signature"
 msgstr ""
 
-#: assets/profile.js:150
+#: assets/profile.js:156
 msgid "Use this image"
 msgstr ""
 
-#: assets/profile.js:158
+#: assets/profile.js:164
 msgid "That file isn’t a PNG or WebP image. Your signature hasn’t changed."
 msgstr ""
 
-#: assets/profile.js:174
+#: assets/profile.js:180
 msgid "Image chosen. Save your profile to keep it."
 msgstr ""
 
-#: assets/profile.js:189
+#: assets/profile.js:195
 msgid "Image removed. Save your profile to keep this change."
 msgstr ""
 

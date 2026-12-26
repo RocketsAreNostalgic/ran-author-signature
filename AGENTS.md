@@ -30,7 +30,7 @@ This is the standalone RAN Author Signature WordPress plugin repository inside a
 larger local WordPress installation. Work in this directory unless the task
 explicitly concerns the parent site.
 
-The supported baseline is WordPress 6.5+ and PHP 8.0+. Keep the plugin header,
+The supported baseline is WordPress 6.8+ and PHP 8.0+. Keep the plugin header,
 `composer.json`, PHPCS configuration, CI, and documentation aligned whenever
 that compatibility contract changes. Do not raise that baseline as part of
 tooling or workflow work.
@@ -54,17 +54,6 @@ dex --storage-path .dex complete <id> --result "What changed and how it was veri
   direction.
 - Keep durable project decisions in tracked Markdown documentation; Dex is the
   working plan and execution ledger, not published project history.
-
-## WordPress skills
-
-The project-scoped WordPress skills live in `.codex/skills/`. Read the relevant
-`SKILL.md` before working in its area:
-
-- `wordpress-router` and `wp-project-triage` for initial orientation.
-- `wp-plugin-development` for plugin structure, hooks, settings, security,
-  and WordPress conventions.
-- `wp-wpcli-and-ops` for WP-CLI or operational changes.
-- `wp-phpstan` when adding or changing static analysis.
 
 ## Development workflow
 
@@ -94,7 +83,7 @@ This repository uses the RAN `wordpress-plugin` quality profile.
 
 - `rocketsarenostalgic/coding-standards` owns the organisation-wide PHP, WordPress Coding
   Standards, and PHPCompatibility ancestry. This repository continues to own
-  its WordPress 6.5+ / PHP 8.0+ support range, source paths, text domain, and
+  its WordPress 6.8+ / PHP 8.0+ support range, source paths, text domain, and
   justified PHPCS exceptions.
 - `@rocketsarenostalgic/quality-config` owns the shared ESLint, Prettier, and
   Stylelint ancestry. This repository continues to own source selection,

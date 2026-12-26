@@ -4,7 +4,7 @@
 
 ---
 
-This page is for contributors running local checks on RAN Author Signature. The supported runtime floor is WordPress 6.5 or newer and PHP 8.0 or newer.
+This page is for contributors running local checks on RAN Author Signature. The supported runtime floor is WordPress 6.8 or newer and PHP 8.0 or newer.
 
 ## Prerequisites
 
@@ -43,21 +43,20 @@ Run `pnpm build` and `pnpm i18n:pot` after changing source files under `blocks/`
 
 ## PHPCS and PHPStan scope
 
-PHPCS and PHPCBF share `phpcs.xml.dist`, inheriting from `rocketsarenostalgic/coding-standards` while keeping this plugin's WordPress 6.5+ / PHP 8.0+ floor, `ran-author-signature` text domain, and narrow file-specific annotations (including standalone CLI scripts and `tests/wp-tests-config.php.template`). Use `composer standards:fix` to apply safe PHPCBF fixes.
+PHPCS and PHPCBF share `phpcs.xml.dist`, inheriting from `rocketsarenostalgic/coding-standards` while keeping this plugin's WordPress 6.8+ / PHP 8.0+ floor, `ran-author-signature` text domain, and narrow file-specific annotations (including standalone CLI scripts and `tests/wp-tests-config.php.template`). Use `composer standards:fix` to apply safe PHPCBF fixes.
 
 PHPStan runs from `phpstan.neon.dist` at level 5 with a 512 MB memory limit and no baseline file. The CI Quality workflow verifies that every PHP file in the release archive is covered by PHPStan's direct roots via `tests/phpstan-archive-coverage.py`.
 
 ## Integration, browser, and Plugin Check gates
 
 - `composer test:integration` runs the WordPress PHPUnit suite when `WP_TESTS_DIR` is configured.
-- `pnpm test:browser` runs opt-in Playwright checks when fixture URLs are provided.
 - `pnpm release:verify` verifies a built ZIP under `dist/` against the runtime allowlist and version sources.
 - `pnpm release:plugin-check` runs WordPress Plugin Check against a built ZIP in an environment where Plugin Check is installed.
 - CI runs Plugin Check on the release ZIP through the shared [Plugin Check workflow](https://github.com/RocketsAreNostalgic/.github/blob/main/docs/quality/QUALITY_WORKFLOWS.md#plugin-check), and fails on errors and warnings.
 
 ## Where next
 
-- [Integration and browser tests](tests/README.md): how to configure `WP_TESTS_DIR`, CI compatibility lanes, and Playwright fixtures.
+- [Integration tests](tests/README.md): how to configure `WP_TESTS_DIR`, and the CI compatibility lanes.
 - [Release process](RELEASE.md): how Release Please builds, promotes, and prepares archives for WordPress.org.
 - [Overview](README.md): what RAN Author Signature does and how site owners install and use it.
 - [WordPress.org deployment](wordpress-org/DEPLOYMENT.md): how automated SVN deployment stays gated until directory approval.

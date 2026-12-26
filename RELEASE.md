@@ -49,7 +49,7 @@ The first submission is manual, and uses the exact ZIP from an immutable GitHub 
 1. Confirm that the `rocketsarenostalgic` WordPress.org account exists, and submit the plugin from it.
 2. Confirm that CI passed for that release, including Plugin Check and the fresh ZIP installs.
 3. Check `readme.txt` with the [WordPress.org readme validator](https://wordpress.org/plugins/developers/readme-validator/).
-4. Install the ZIP on a clean single site with a current default theme. Check that you can insert the block, that the saved page plays the video, that the pause choice survives a reload, and that the poster shows with reduced motion on and with JavaScript off.
+4. Install the ZIP on a clean single site with a current default theme. Check that you can add a signature to a profile, that the block shows it in the editor and on the saved page, and that it can be read on light and dark backgrounds and in high-contrast mode.
 5. Run the [browser tests](tests/browser/README.md) against that site.
 6. Confirm that the [directory artwork](wordpress-org/assets/README.md) is approved for public use.
 
