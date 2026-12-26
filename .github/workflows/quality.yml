@@ -25,7 +25,8 @@ jobs:
 
     quality:
         name: Quality and release artifact
-        runs-on: ubuntu-24.04
+        # Private repositories use Blacksmith, public ones GitHub's free runners.
+        runs-on: ${{ github.event.repository.private && 'blacksmith-2vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
         env:
             RAN_SOURCE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
         outputs:
@@ -187,7 +188,8 @@ jobs:
     wordpress-integration:
         name: WordPress ${{ matrix.wordpress }} / PHP ${{ matrix.php }}
         needs: quality
-        runs-on: ubuntu-24.04
+        # Private repositories use Blacksmith, public ones GitHub's free runners.
+        runs-on: ${{ github.event.repository.private && 'blacksmith-2vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
         strategy:
             fail-fast: false
             matrix: ${{ fromJSON(needs.quality.outputs.matrix) }}
@@ -299,7 +301,8 @@ jobs:
             - quality
             - wordpress-integration
             - plugin-check
-        runs-on: ubuntu-24.04
+        # Private repositories use Blacksmith, public ones GitHub's free runners.
+        runs-on: ${{ github.event.repository.private && 'blacksmith-2vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
         steps:
             - name: Require all ordinary quality lanes
               env:

@@ -10,6 +10,8 @@ permissions: {}
 
 jobs:
     release:
+        # Releases start once this repository is public.
+        if: ${{ ! github.event.repository.private }}
         permissions:
             contents: write
             issues: write
