@@ -26,7 +26,7 @@ An author who hasn't added a picture still gets a sign-off, with their name in p
 
 = Readable on any background =
 
-A signature in black ink disappears on a dark page. By default, this one takes the color of the text around it, so the same picture works on light and dark backgrounds and in high-contrast mode. If you'd like to keep your own ink, you can turn that off.
+A signature in black ink disappears on a dark page. By default, this one takes the color of the text around it, so the same picture works on light and dark backgrounds and in high-contrast mode. If you'd like to keep your own ink, turn off **Match the text color** in the block's settings, or add `match_text="no"` to the shortcode.
 
 = For people who use a screen reader =
 
@@ -41,7 +41,7 @@ This plugin is made by [Rockets Are Nostalgic](https://rocketsarenostalgic.com/)
 == Installation ==
 
 1. In **Plugins → Add Plugin**, search for "RAN Author Signature", then install and activate it.
-2. Go to **Users → Profile** and find **Author Signature**. Write your sign-off, choose your image and save.
+2. Open your **Profile**, which is under **Users** if you're an administrator, and find **Author Signature**. Write your sign-off, choose your image and save.
 3. Add the **Author Signature** block to the end of a post.
 
 == Frequently Asked Questions ==
@@ -64,9 +64,15 @@ This one changes the sign-off for a single post and prints your name below:
 
 WordPress doesn't let Contributors upload files. An administrator can add your signature by editing your user account.
 
+On multisite, only a network administrator can edit other people's accounts. They need to open **Users** on your own site, not in Network Admin, because each site has its own signatures.
+
 = My signature doesn't match the text color. Why? =
 
 Either its background isn't transparent, or your images load from another domain, such as a CDN. Browsers don't allow an image from another domain to be recolored, so it appears in its own ink.
+
+= My signature is missing from the page. Why? =
+
+Some CDN plugins move your images to another domain after the page is built, too late for this plugin to notice. Turn off **Match the text color** in the block's settings, or add `match_text="no"` to the shortcode, and the signature appears in its own ink.
 
 = Does it work on multisite? =
 
@@ -78,7 +84,7 @@ The signatures disappear from your posts, and everyone's saved sign-offs are del
 
 == Source code ==
 
-The block's script is minified. Its source and build command are [on GitHub](https://github.com/RocketsAreNostalgic/ran-author-signature).
+The block's script is minified. Its readable source is in the plugin's `blocks` folder, and the build command is [on GitHub](https://github.com/RocketsAreNostalgic/ran-author-signature).
 
 == Changelog ==
 

@@ -43,6 +43,15 @@
 		return element;
 	};
 
+	/**
+	 * Check whether an image is on this site. Browsers don't use one from another domain as a mask.
+	 *
+	 * @param {string} url Image address.
+	 * @return {boolean} Whether it is.
+	 */
+	const isLocal = (url) =>
+		new URL(url, window.location.href).origin === window.location.origin;
+
 	/** Redraw both previews with the same markup as Signature::render(). */
 	const draw = () => {
 		const author = name.value.trim() || root.dataset.displayName;
@@ -66,24 +75,24 @@
 
 				if (!image) {
 					parts.push(create('p', 'name', author));
-				} else if (opaque.value) {
+				} else {
 					const picture = create('img', 'image');
 					picture.src = image.url;
 					picture.width = image.width;
 					picture.height = image.height;
 					picture.alt = spoken;
-					parts.push(picture);
-				} else {
-					const picture = create('span', 'image');
-					picture.classList.add('is-tinted');
-					picture.setAttribute('role', 'img');
-					picture.setAttribute('aria-label', spoken);
-					picture.style.setProperty(
-						'--ran-author-signature-image',
-						`url("${encodeURI(decodeURI(image.url))}")`
-					);
-					picture.style.aspectRatio = `${image.width}/${image.height}`;
-					parts.push(picture);
+
+					if (opaque.value || !isLocal(image.url)) {
+						parts.push(picture);
+					} else {
+						const tint = create('span', 'tint');
+						tint.style.setProperty(
+							'--ran-author-signature-image',
+							`url("${encodeURI(decodeURI(image.url))}")`
+						);
+						tint.append(picture);
+						parts.push(tint);
+					}
 				}
 
 				preview.replaceChildren(...parts);
@@ -174,7 +183,7 @@
 					file,
 					solid
 						? __(
-								'This image has a solid background, so it appears exactly as it is. For a signature that matches your text, use one with a transparent background.',
+								'This image has a solid background, so it appears exactly as it is. For a signature that matches your text, use one with a transparent background. Save your profile to keep it.',
 								'ran-author-signature'
 							)
 						: __(

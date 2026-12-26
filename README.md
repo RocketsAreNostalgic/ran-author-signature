@@ -30,7 +30,7 @@ Until this plugin is listed in the WordPress.org Plugin Directory, updates arriv
 
 ## Use
 
-1. Go to **Users → Profile** and find **Author Signature**. Write a sign-off, choose an image of your signature and save.
+1. Open your **Profile**, which is under **Users** if you're an administrator, and find **Author Signature**. Write a sign-off, choose an image of your signature and save.
 2. Add the **Author Signature** block (`ran/author-signature`) to the end of a post.
 
 In the classic editor, use the shortcode. This one changes the sign-off for a single post and prints the author's name below:
@@ -39,14 +39,14 @@ In the classic editor, use the shortcode. This one changes the sign-off for a si
 [ran_author_signature sign_off="See you there," show_name="yes"]
 ```
 
-Without `sign_off`, it uses the one in the author's profile.
+Without `sign_off`, it uses the one in the author's profile. Add `match_text="no"` to show the ink in its own color.
 
 ## Limits worth knowing first
 
 - **It always uses the post's author.** Nobody can choose someone else's signature, in the block or the shortcode.
 - **Use a PNG or WebP with a transparent background.** By default the signature takes the color of the text around it, by using the image as a CSS mask. A solid background would become a solid block, so the plugin shows that image as it is.
-- **Images on another domain keep their own ink.** Browsers don't allow them as masks. This affects sites that load images from a CDN.
-- **Contributors can't upload an image,** because WordPress doesn't let them upload files. An administrator can add one to their account. Until then, their posts show their name.
+- **Images on another domain keep their own ink.** Browsers don't allow them as masks. This affects sites that load images from a CDN. If a CDN plugin moves the images after the page is built, the signature can go missing. Turn off **Match the text color** in the block, or use `match_text="no"`.
+- **Contributors can't upload an image,** because WordPress doesn't let them upload files. An administrator can add one to their account. On multisite, that has to be a network administrator, using that site's own **Users** screen. Until then, their posts show their name.
 - **On multisite,** authors have a separate signature on each site.
 - **Anyone can copy a signature from a public page.** Don't use the one you sign contracts with.
 

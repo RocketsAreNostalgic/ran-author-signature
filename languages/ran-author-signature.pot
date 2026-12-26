@@ -16,9 +16,9 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: ran-author-signature.php
-#: includes/Admin.php:40
-#: includes/Admin.php:86
-#: includes/Admin.php:99
+#: includes/Admin.php:45
+#: includes/Admin.php:91
+#: includes/Admin.php:104
 msgid "RAN Author Signature"
 msgstr ""
 
@@ -34,7 +34,7 @@ msgstr ""
 
 #. Author of the plugin
 #: ran-author-signature.php
-#: includes/Admin.php:88
+#: includes/Admin.php:93
 msgid "Rockets Are Nostalgic"
 msgstr ""
 
@@ -43,57 +43,61 @@ msgstr ""
 msgid "https://github.com/RocketsAreNostalgic/"
 msgstr ""
 
-#: includes/Admin.php:51
-#: includes/Admin.php:103
+#: includes/Admin.php:56
+#: includes/Admin.php:108
 msgid "Overview"
 msgstr ""
 
-#: includes/Admin.php:125
+#: includes/Admin.php:130
 msgid "Profile field + block + shortcode"
 msgstr ""
 
-#: includes/Admin.php:126
+#: includes/Admin.php:131
 msgid "Sign your posts in your own hand"
 msgstr ""
 
-#: includes/Admin.php:130
+#: includes/Admin.php:135
 msgid "Each author adds their sign-off and a picture of their signature to their profile."
 msgstr ""
 
 #. translators: %s: shortcode.
-#: includes/Admin.php:135
+#: includes/Admin.php:140
 #, php-format
 msgid "They add the Author Signature block at the end of a post. In the classic editor, use %s."
 msgstr ""
 
-#: includes/Admin.php:141
-msgid "It always shows the signature of the post’s author, so nobody can sign as someone else."
-msgstr ""
-
-#: includes/Admin.php:142
-msgid "Set up my signature"
+#: includes/Admin.php:146
+msgid "It always shows the signature of the post’s author. Nobody can choose someone else’s."
 msgstr ""
 
 #: includes/Admin.php:147
+msgid "Set up my signature"
+msgstr ""
+
+#: includes/Admin.php:152
 msgid "Your authors"
 msgstr ""
 
-#: includes/Admin.php:156
+#: includes/Admin.php:161
 msgid "Name only"
 msgstr ""
 
-#: includes/Admin.php:156
+#: includes/Admin.php:161
 msgid "Has a signature"
 msgstr ""
 
-#. translators: %s: current year.
 #: includes/Admin.php:166
+msgid "You have more authors. See everyone in Users"
+msgstr ""
+
+#. translators: %s: current year.
+#: includes/Admin.php:174
 #, php-format
 msgid "Copyright © %s"
 msgstr ""
 
 #: includes/Profile.php:73
-#: blocks/author-signature/index.js:116
+#: blocks/author-signature/index.js:126
 msgid "Author Signature"
 msgstr ""
 
@@ -102,7 +106,7 @@ msgid "Add the Author Signature block to a post and this is what readers see."
 msgstr ""
 
 #: includes/Profile.php:77
-#: blocks/author-signature/index.js:72
+#: blocks/author-signature/index.js:80
 msgid "Sign-off"
 msgstr ""
 
@@ -117,13 +121,13 @@ msgstr ""
 #. translators: %s: what a screen reader says, such as “Signature of Ada Lovelace”.
 #: includes/Profile.php:91
 #, php-format
-msgid "Screen readers say “%s”. Leave this empty to use your display name."
+msgid "Screen readers say “%s”. Readers see the name if you have no image, or if you print it. Leave this empty to use your display name."
 msgstr ""
 
 #. translators: %s: author's name.
 #: includes/Profile.php:93
-#: includes/Signature.php:127
-#: assets/profile.js:51
+#: includes/Signature.php:137
+#: assets/profile.js:60
 #, php-format,js-format
 msgid "Signature of %s"
 msgstr ""
@@ -133,12 +137,12 @@ msgid "Signature image"
 msgstr ""
 
 #: includes/Profile.php:109
-#: assets/profile.js:135
+#: assets/profile.js:144
 msgid "Choose image"
 msgstr ""
 
 #: includes/Profile.php:109
-#: assets/profile.js:134
+#: assets/profile.js:143
 msgid "Replace image"
 msgstr ""
 
@@ -151,76 +155,79 @@ msgid "A PNG or WebP with a transparent background, at least 600 pixels wide."
 msgstr ""
 
 #: includes/Profile.php:114
-#: assets/profile.js:176
 msgid "This image has a solid background, so it appears exactly as it is. For a signature that matches your text, use one with a transparent background."
 msgstr ""
 
 #: includes/Profile.php:118
-msgid "Your account can’t upload images, so your posts show your name instead. An administrator can add your signature here."
+msgid "Your account can’t upload images, so your posts show your name instead. An administrator can add your signature here. On a multisite network, that’s a network administrator."
 msgstr ""
 
 #: includes/Profile.php:120
-msgid "An administrator can change this image for you."
+msgid "An administrator can change this image for you. On a multisite network, that’s a network administrator."
 msgstr ""
 
 #: includes/Profile.php:127
 msgid "Preview"
 msgstr ""
 
-#: includes/Signature.php:54
+#: includes/Signature.php:59
 msgid "All the best,"
 msgstr ""
 
-#: includes/Signature.php:125
-#: blocks/author-signature/index.js:58
+#: includes/Signature.php:135
+#: blocks/author-signature/index.js:66
 msgid "Signature"
 msgstr ""
 
-#: assets/profile.js:155
+#: assets/profile.js:164
 msgid "Choose your signature"
 msgstr ""
 
-#: assets/profile.js:156
+#: assets/profile.js:165
 msgid "Use this image"
 msgstr ""
 
-#: assets/profile.js:164
+#: assets/profile.js:173
 msgid "That file isn’t a PNG or WebP image. Your signature hasn’t changed."
 msgstr ""
 
-#: assets/profile.js:180
+#: assets/profile.js:185
+msgid "This image has a solid background, so it appears exactly as it is. For a signature that matches your text, use one with a transparent background. Save your profile to keep it."
+msgstr ""
+
+#: assets/profile.js:189
 msgid "Image chosen. Save your profile to keep it."
 msgstr ""
 
-#: assets/profile.js:195
+#: assets/profile.js:204
 msgid "Image removed. Save your profile to keep this change."
 msgstr ""
 
-#: blocks/author-signature/index.js:63
+#: blocks/author-signature/index.js:71
 msgid "Always the author of the post. To change it, change the author."
 msgstr ""
 
-#: blocks/author-signature/index.js:73
+#: blocks/author-signature/index.js:81
 msgid "For this post only. Leave it empty to use the one in the author’s profile."
 msgstr ""
 
-#: blocks/author-signature/index.js:82
+#: blocks/author-signature/index.js:90
 msgid "Print the name"
 msgstr ""
 
-#: blocks/author-signature/index.js:83
+#: blocks/author-signature/index.js:91
 msgid "Adds the author’s name under the signature."
 msgstr ""
 
-#: blocks/author-signature/index.js:92
+#: blocks/author-signature/index.js:100
 msgid "Match the text color"
 msgstr ""
 
-#: blocks/author-signature/index.js:96
+#: blocks/author-signature/index.js:104
 msgid "Keeps the signature readable on any background. Turn it off to show the ink in its own color."
 msgstr ""
 
-#: blocks/author-signature/index.js:117
+#: blocks/author-signature/index.js:127
 msgid "Shows the signature of each post’s author."
 msgstr ""
 

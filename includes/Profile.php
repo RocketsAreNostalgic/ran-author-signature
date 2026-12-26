@@ -88,7 +88,7 @@ final class Profile {
 						<?php
 						printf(
 							/* translators: %s: what a screen reader says, such as “Signature of Ada Lovelace”. */
-							esc_html__( 'Screen readers say “%s”. Leave this empty to use your display name.', 'ran-author-signature' ),
+							esc_html__( 'Screen readers say “%s”. Readers see the name if you have no image, or if you print it. Leave this empty to use your display name.', 'ran-author-signature' ),
 							/* translators: %s: author's name. */
 							'<span class="ran-author-signature-profile__spoken">' . esc_html( sprintf( __( 'Signature of %s', 'ran-author-signature' ), '' !== $signature['name'] ? $signature['name'] : $user->display_name ) ) . '</span>'
 						);
@@ -115,9 +115,9 @@ final class Profile {
 							<?php endif; ?>
 						</div>
 					<?php elseif ( null === $image ) : ?>
-						<p><?php esc_html_e( 'Your account can’t upload images, so your posts show your name instead. An administrator can add your signature here.', 'ran-author-signature' ); ?></p>
+						<p><?php esc_html_e( 'Your account can’t upload images, so your posts show your name instead. An administrator can add your signature here. On a multisite network, that’s a network administrator.', 'ran-author-signature' ); ?></p>
 					<?php else : ?>
-						<p><?php esc_html_e( 'An administrator can change this image for you.', 'ran-author-signature' ); ?></p>
+						<p><?php esc_html_e( 'An administrator can change this image for you. On a multisite network, that’s a network administrator.', 'ran-author-signature' ); ?></p>
 						<input type="hidden" id="ran-author-signature-image-id" data-url="<?php echo esc_url( $image['url'] ); ?>" data-width="<?php echo esc_attr( (string) $image['width'] ); ?>" data-height="<?php echo esc_attr( (string) $image['height'] ); ?>" />
 						<input type="hidden" id="ran-author-signature-opaque" value="<?php echo esc_attr( $signature['opaque'] ? '1' : '' ); ?>" />
 					<?php endif; ?>

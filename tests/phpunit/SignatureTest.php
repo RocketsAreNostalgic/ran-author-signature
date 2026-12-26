@@ -70,8 +70,8 @@ class SignatureTest extends \WP_UnitTestCase {
 
 		$html = $this->render_block();
 
-		$this->assertStringContainsString( 'is-tinted', $html );
-		$this->assertStringContainsString( 'aria-label="Signature of Ada Lovelace"', $html );
+		$this->assertStringContainsString( '__tint', $html );
+		$this->assertStringContainsString( 'alt="Signature of Ada Lovelace"', $html );
 	}
 
 	/**
@@ -84,7 +84,7 @@ class SignatureTest extends \WP_UnitTestCase {
 
 		$html = $this->render_block( '{"showName":true}' );
 
-		$this->assertStringContainsString( 'aria-label="Signature"', $html );
+		$this->assertStringContainsString( 'alt="Signature"', $html );
 		$this->assertSame( 1, substr_count( $html, 'Ada Lovelace' ) );
 	}
 
@@ -105,7 +105,7 @@ class SignatureTest extends \WP_UnitTestCase {
 
 		$html = $this->render_block( $attributes );
 
-		$this->assertStringNotContainsString( 'is-tinted', $html );
+		$this->assertStringNotContainsString( '__tint', $html );
 		$this->assertStringContainsString( 'alt="Signature of Ada Lovelace"', $html );
 	}
 
@@ -148,6 +148,47 @@ class SignatureTest extends \WP_UnitTestCase {
 		$this->assertStringContainsString( '>Yours &amp; mine,</p>', $html );
 		$this->assertStringContainsString( '>Ada Lovelace</p>', $html );
 		$this->assertStringNotContainsString( 'All the best,', $html );
+		$this->assertStringContainsString( '__tint', $html );
+
+		$html = do_shortcode( '[ran_author_signature show_name="no" match_text="no"]' );
+
+		$this->assertStringNotContainsString( '>Ada Lovelace</p>', $html );
+		$this->assertStringNotContainsString( '__tint', $html );
+	}
+
+	/**
+	 * What an author types is only ever text, in every place it's printed.
+	 *
+	 * @return void
+	 */
+	public function test_an_authors_words_are_only_text(): void {
+		$this->save_signature(
+			array(
+				'sign_off' => '<i>Bye</i> [ran_author_signature]',
+				'name'     => '"><b>Ada</b>',
+			)
+		);
+
+		$html = do_shortcode( $this->render_block() . $this->render_block( '{"showName":true}' ) );
+
+		$this->assertStringNotContainsString( '<i>', $html );
+		$this->assertStringNotContainsString( '<b>', $html );
+		$this->assertSame( 2, substr_count( $html, 'Bye&lt;/i&gt; &#091;ran_author_signature]' ) );
+	}
+
+	/**
+	 * A revision is signed by the post's author, not by whoever edited it.
+	 *
+	 * @return void
+	 */
+	public function test_revision_has_the_posts_author(): void {
+		$post = self::factory()->post->create( array( 'post_author' => $this->author ) );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$revision = wp_save_post_revision( $post );
+
+		$this->assertIsInt( $revision );
+		$this->assertNotSame( (string) $this->author, get_post_field( 'post_author', $revision ) );
+		$this->assertStringContainsString( 'Ada Lovelace', Signature::render_for_post( $revision ) );
 	}
 
 	/**
@@ -235,6 +276,20 @@ class SignatureTest extends \WP_UnitTestCase {
 		$this->submit( $other, array( 'sign_off' => 'Forged,' ) );
 
 		$this->assertSame( 'All the best,', Signature::get( $other )['sign_off'] );
+	}
+
+	/**
+	 * A form that didn't come from the profile screen changes nothing.
+	 *
+	 * @return void
+	 */
+	public function test_form_without_a_valid_nonce_is_refused(): void {
+		wp_set_current_user( $this->author );
+		$_POST    = array( 'ran_author_signature' => array( 'sign_off' => 'Forged,' ) );
+		$_REQUEST = array( '_wpnonce' => 'wrong' );
+
+		$this->expectException( \WPDieException::class );
+		Profile::save( $this->author );
 	}
 
 	/**
