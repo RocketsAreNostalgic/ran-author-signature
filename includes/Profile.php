@@ -47,7 +47,7 @@ final class Profile {
 		}
 
 		wp_enqueue_style( 'ran-author-signature-profile', RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/profile.css', array( generate_block_asset_handle( 'ran/author-signature', 'style' ) ), RAN_AUTHOR_SIGNATURE_VERSION );
-		wp_enqueue_script( 'ran-author-signature-profile', RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/profile.js', array( 'wp-i18n' ), RAN_AUTHOR_SIGNATURE_VERSION, true );
+		wp_enqueue_script( 'ran-author-signature-profile', RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/profile.js', array( 'wp-api-fetch', 'wp-i18n' ), RAN_AUTHOR_SIGNATURE_VERSION, true );
 		wp_set_script_translations( 'ran-author-signature-profile', 'ran-author-signature' );
 
 		if ( current_user_can( 'upload_files' ) ) {
@@ -108,12 +108,13 @@ final class Profile {
 						<input type="hidden" id="ran-author-signature-opaque" name="<?php echo esc_attr( self::FIELD ); ?>[opaque]" value="<?php echo esc_attr( $signature['opaque'] ? '1' : '' ); ?>" />
 						<button type="button" class="button hide-if-no-js" id="ran-author-signature-choose" aria-describedby="ran-author-signature-image-help"><?php null === $image ? esc_html_e( 'Choose image', 'ran-author-signature' ) : esc_html_e( 'Replace image', 'ran-author-signature' ); ?></button>
 						<button type="button" class="button-link button-link-delete hide-if-no-js" id="ran-author-signature-remove" <?php echo null === $image ? 'hidden' : ''; ?>><?php esc_html_e( 'Remove image', 'ran-author-signature' ); ?></button>
-						<p class="description" id="ran-author-signature-image-help"><?php esc_html_e( 'A PNG or WebP with a transparent background, at least 600 pixels wide.', 'ran-author-signature' ); ?></p>
+						<p class="description" id="ran-author-signature-image-help"><?php esc_html_e( 'A photo or scan of dark ink on plain paper, or an image with a transparent background. Use a JPEG, PNG or WebP at least 600 pixels wide.', 'ran-author-signature' ); ?></p>
 						<div id="ran-author-signature-status" role="status">
 							<?php if ( null !== $image && $signature['opaque'] ) : ?>
-								<p><?php esc_html_e( 'This image has a solid background, so it appears exactly as it is. For a signature that matches your text, use one with a transparent background.', 'ran-author-signature' ); ?></p>
+								<p><?php esc_html_e( 'This image has a solid background, so it appears exactly as it is. If it’s dark ink on plain paper, you can remove the background.', 'ran-author-signature' ); ?></p>
 							<?php endif; ?>
 						</div>
+						<button type="button" class="button hide-if-no-js" id="ran-author-signature-clear" <?php echo null === $image || ! $signature['opaque'] ? 'hidden' : ''; ?>><?php esc_html_e( 'Remove background', 'ran-author-signature' ); ?></button>
 					<?php elseif ( null === $image ) : ?>
 						<p><?php esc_html_e( 'Your account can’t upload images, so your posts show your name instead. An administrator can add your signature here. On a multisite network, that’s a network administrator.', 'ran-author-signature' ); ?></p>
 					<?php else : ?>

@@ -35,6 +35,11 @@
 	vertical-align: middle;
 }
 
-.ran-author-signature-profile #ran-author-signature-remove[hidden] {
+.ran-author-signature-profile #ran-author-signature-clear {
+	margin-block-start: 8px;
+}
+
+.ran-author-signature-profile #ran-author-signature-remove[hidden],
+.ran-author-signature-profile #ran-author-signature-clear[hidden] {
 	display: none;
 }

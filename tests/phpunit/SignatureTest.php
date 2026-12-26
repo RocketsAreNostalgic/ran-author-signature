@@ -232,15 +232,25 @@ class SignatureTest extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * A file that isn't a PNG or WebP is never saved as a signature.
+	 * A photo can be a signature, but a file that isn't an image can't.
 	 *
 	 * @return void
 	 */
 	public function test_other_files_are_refused(): void {
 		$file = self::factory()->attachment->create( array( 'post_mime_type' => 'application/pdf' ) );
 
-		$this->submit( $this->author, array( 'image_id' => (string) $file ) );
+		$photo = $this->create_image();
+		wp_update_post(
+			array(
+				'ID'             => $photo,
+				'post_mime_type' => 'image/jpeg',
+			)
+		);
 
+		$this->submit( $this->author, array( 'image_id' => (string) $photo ) );
+		$this->assertSame( $photo, Signature::get( $this->author )['image_id'] );
+
+		$this->submit( $this->author, array( 'image_id' => (string) $file ) );
 		$this->assertSame( 0, Signature::get( $this->author )['image_id'] );
 	}
 

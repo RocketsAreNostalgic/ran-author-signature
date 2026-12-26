@@ -127,7 +127,7 @@ msgstr ""
 #. translators: %s: author's name.
 #: includes/Profile.php:93
 #: includes/Signature.php:137
-#: assets/profile.js:60
+#: assets/profile.js:62
 #, php-format,js-format
 msgid "Signature of %s"
 msgstr ""
@@ -137,12 +137,12 @@ msgid "Signature image"
 msgstr ""
 
 #: includes/Profile.php:109
-#: assets/profile.js:144
+#: assets/profile.js:247
 msgid "Choose image"
 msgstr ""
 
 #: includes/Profile.php:109
-#: assets/profile.js:143
+#: assets/profile.js:246
 msgid "Replace image"
 msgstr ""
 
@@ -151,22 +151,26 @@ msgid "Remove image"
 msgstr ""
 
 #: includes/Profile.php:111
-msgid "A PNG or WebP with a transparent background, at least 600 pixels wide."
+msgid "A photo or scan of dark ink on plain paper, or an image with a transparent background. Use a JPEG, PNG or WebP at least 600 pixels wide."
 msgstr ""
 
 #: includes/Profile.php:114
-msgid "This image has a solid background, so it appears exactly as it is. For a signature that matches your text, use one with a transparent background."
+msgid "This image has a solid background, so it appears exactly as it is. If it’s dark ink on plain paper, you can remove the background."
 msgstr ""
 
-#: includes/Profile.php:118
+#: includes/Profile.php:117
+msgid "Remove background"
+msgstr ""
+
+#: includes/Profile.php:119
 msgid "Your account can’t upload images, so your posts show your name instead. An administrator can add your signature here. On a multisite network, that’s a network administrator."
 msgstr ""
 
-#: includes/Profile.php:120
+#: includes/Profile.php:121
 msgid "An administrator can change this image for you. On a multisite network, that’s a network administrator."
 msgstr ""
 
-#: includes/Profile.php:127
+#: includes/Profile.php:128
 msgid "Preview"
 msgstr ""
 
@@ -179,27 +183,45 @@ msgstr ""
 msgid "Signature"
 msgstr ""
 
-#: assets/profile.js:164
+#: assets/profile.js:266
 msgid "Choose your signature"
 msgstr ""
 
-#: assets/profile.js:165
+#: assets/profile.js:267
 msgid "Use this image"
 msgstr ""
 
-#: assets/profile.js:173
-msgid "That file isn’t a PNG or WebP image. Your signature hasn’t changed."
+#: assets/profile.js:276
+msgid "That file isn’t a JPEG, PNG or WebP image. Your signature hasn’t changed."
 msgstr ""
 
-#: assets/profile.js:185
-msgid "This image has a solid background, so it appears exactly as it is. For a signature that matches your text, use one with a transparent background. Save your profile to keep it."
+#: assets/profile.js:289
+msgid "This image has a solid background, so it appears exactly as it is. If it’s dark ink on plain paper, you can remove the background. Save your profile to keep the image."
 msgstr ""
 
-#: assets/profile.js:189
+#: assets/profile.js:293
 msgid "Image chosen. Save your profile to keep it."
 msgstr ""
 
-#: assets/profile.js:204
+#: assets/profile.js:307
+msgid "Removing the background…"
+msgstr ""
+
+#: assets/profile.js:318
+msgid "No dark ink found, so nothing has changed. Try a photo of dark ink on plain paper, with the paper filling the picture."
+msgstr ""
+
+#: assets/profile.js:347
+msgid "Background removed. Check the preview, then save your profile to keep it. The new image is in your Media Library, next to the original."
+msgstr ""
+
+#. translators: %s: reason, from WordPress or the browser.
+#: assets/profile.js:357
+#, js-format
+msgid "The background couldn’t be removed, so nothing has changed. %s"
+msgstr ""
+
+#: assets/profile.js:371
 msgid "Image removed. Save your profile to keep this change."
 msgstr ""
 

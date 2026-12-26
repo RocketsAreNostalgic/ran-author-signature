@@ -21,11 +21,11 @@ final class Signature {
 	public const OPTION = 'ran_author_signature';
 
 	/**
-	 * Image types that can have a transparent background.
+	 * Image types people can use. A JPEG always has a solid background, which the profile screen can remove.
 	 *
 	 * @var list<string>
 	 */
-	public const IMAGE_TYPES = array( 'image/png', 'image/webp' );
+	public const IMAGE_TYPES = array( 'image/png', 'image/webp', 'image/jpeg' );
 
 	/**
 	 * Width in pixels where there's no stylesheet. Matches style.css.

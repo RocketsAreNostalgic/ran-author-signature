@@ -16,7 +16,7 @@ Add your handwritten sign-off to posts and pages.
 
 RAN Author Signature lets the people who write for your site end a post the way they'd end a letter, with a few words and their own signature.
 
-Each author adds a picture of their signature to their WordPress profile once. After that, they put the **Author Signature** block at the end of a post, and it shows their sign-off with their signature under it. It suits a letter from the editor, a note from a theater's director, or any post that comes from a person and not a company.
+Each author adds a picture of their signature to their WordPress profile once. A phone photo of ink on paper is enough, because the plugin can remove the paper. After that, they put the **Author Signature** block at the end of a post, and it shows their sign-off with their signature under it. It suits a letter from the editor, a note from a theater's director, or any post that comes from a person and not a company.
 
 = It always belongs to the author =
 
@@ -48,7 +48,13 @@ This plugin is made by [Rockets Are Nostalgic](https://rocketsarenostalgic.com/)
 
 = How do I make an image of my signature? =
 
-Sign a sheet of white paper with a dark pen, and photograph or scan it. Remove the background in an image editor, crop it close, and save it as a PNG or WebP at least 600 pixels wide. The background has to be transparent, or the signature can't take your text color. If it isn't, your profile tells you, and the image appears exactly as it is.
+Sign a sheet of plain white paper with a dark pen, then photograph it in even light with the paper filling the picture. A scan works too.
+
+Choose the photo in your profile and press **Remove background**. The plugin takes out the paper, crops the picture to your signature and saves the result as a new image in your Media Library. This happens in your browser, so the photo isn't sent to any other service. Your original photo stays in the Media Library, and you can delete it.
+
+Check the preview before you save. Dark lines on the paper, or the edge of a table, can be mistaken for ink. If that happens, crop the photo or use plainer paper.
+
+If you already have an image with a transparent background, use that. Any image should be at least 600 pixels wide.
 
 = Can I use it without the block editor? =
 
