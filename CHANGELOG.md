@@ -4,4 +4,4 @@
 
 ### Features
 
-- add author signature block, shortcode and profile fields
+* add author signature block, shortcode and profile fields
