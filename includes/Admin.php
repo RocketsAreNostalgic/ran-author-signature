@@ -80,9 +80,9 @@ final class Admin {
 			return;
 		}
 
-		$page_url          = admin_url( 'options-general.php?page=' . self::PAGE_SLUG );
-		$mark              = RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/ran-author-signature-mark-shell.svg';
-		$ran_admin_shell   = array(
+		$page_url        = admin_url( 'options-general.php?page=' . self::PAGE_SLUG );
+		$mark            = RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/ran-author-signature-mark-shell.svg';
+		$ran_admin_shell = array(
 			'name'               => __( 'RAN Author Signature', 'ran-author-signature' ),
 			'home_url'           => $page_url,
 			'strapline'          => __( 'Rockets Are Nostalgic', 'ran-author-signature' ),
@@ -106,7 +106,7 @@ final class Admin {
 				),
 			),
 		);
-		$authors           = get_users(
+		$authors         = get_users(
 			array(
 				'capability' => 'edit_posts',
 				'orderby'    => 'display_name',

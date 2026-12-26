@@ -46,8 +46,9 @@
 			author
 		);
 
-		root.querySelector('.ran-author-signature-profile__spoken').textContent =
-			spoken;
+		root.querySelector(
+			'.ran-author-signature-profile__spoken'
+		).textContent = spoken;
 
 		root.querySelectorAll('.ran-author-signature-profile__preview').forEach(
 			(preview) => {

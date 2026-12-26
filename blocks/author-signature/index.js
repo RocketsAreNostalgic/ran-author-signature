@@ -32,10 +32,10 @@ const icon = (
 /**
  * Show the signature and its settings.
  *
- * @param {Object}                                             props               Block props.
+ * @param {Object}                                              props               Block props.
  * @param {{signOff: string, showName: boolean, tint: boolean}} props.attributes    Saved choices.
- * @param {Function}                                           props.setAttributes Saves choices.
- * @param {{postId?: number, postType?: string}}               props.context       Post the block is in.
+ * @param {Function}                                            props.setAttributes Saves choices.
+ * @param {{postId?: number, postType?: string}}                props.context       Post the block is in.
  * @return {Element} Block preview and settings.
  */
 function Edit({ attributes, setAttributes, context: { postId, postType } }) {
@@ -89,7 +89,10 @@ function Edit({ attributes, setAttributes, context: { postId, postType } }) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={__('Match the text color', 'ran-author-signature')}
+						label={__(
+							'Match the text color',
+							'ran-author-signature'
+						)}
 						help={__(
 							'Keeps the signature readable on any background. Turn it off to show the ink in its own color.',
 							'ran-author-signature'

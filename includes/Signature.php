@@ -83,7 +83,7 @@ final class Signature {
 	 *
 	 * The author always comes from the post, so nobody can sign as someone else.
 	 *
-	 * @param int                                               $post_id Post being signed.
+	 * @param int                                              $post_id Post being signed.
 	 * @param array{signOff?:string,showName?:bool,tint?:bool} $options Choices made for this one signature.
 	 * @return string HTML without a wrapper, or an empty string if the post has no author.
 	 */
@@ -98,7 +98,7 @@ final class Signature {
 	 *
 	 * A screen reader hears the author's name once: from the image when no name is printed, or from the printed name.
 	 *
-	 * @param int                                               $user_id Author.
+	 * @param int                                              $user_id Author.
 	 * @param array{signOff?:string,showName?:bool,tint?:bool} $options Choices made for this one signature.
 	 * @return string HTML without a wrapper, or an empty string if there is no such author.
 	 */

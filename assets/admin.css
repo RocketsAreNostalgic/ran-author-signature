@@ -67,12 +67,11 @@
 	margin-block-end: 20px;
 }
 
-.ran-author-signature-overview section h2 {
+.ran-author-signature-overview h2 {
 	margin-block-start: 0;
 }
 
-.ran-author-signature-overview section p,
-.ran-author-signature-overview section li {
+.ran-author-signature-overview li {
 	max-width: 44rem;
 }
 
