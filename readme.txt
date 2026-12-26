@@ -82,5 +82,4 @@ The block's script is minified. Its source and build command are [on GitHub](htt
 
 == Changelog ==
 
-= 0.1.0 =
-* First version.
+<!-- generated-from: CHANGELOG.md -->
