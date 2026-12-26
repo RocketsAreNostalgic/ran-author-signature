@@ -1,0 +1,121 @@
+/*
+ * Overview page: the header's colors and spacing, then the cards.
+ *
+ * Loads after assets/ran-admin-shell.css, which lays out the header.
+ * Forced colors keep the rules in that file. The logo is dark, so there it gets
+ * its yellow background back, or it would disappear on a black page.
+ */
+
+@media (forced-colors: none) {
+	/* stylelint-disable-next-line rule-empty-line-before -- Prettier removes the empty line. */
+	.ran-admin-shell {
+		--ran-admin-shell-surface: #f0d85a;
+		--ran-admin-shell-text: #2a2414;
+		--ran-admin-shell-muted: #443c1e;
+		--ran-admin-shell-nav-divider: rgb(42 36 20 / 18%);
+		--ran-admin-shell-nav-indicator: #2a2414;
+		--ran-admin-shell-nav-hover-indicator: #443c1e;
+		--ran-admin-shell-hover: rgb(42 36 20 / 8%);
+		--ran-admin-shell-focus: #2a2414;
+		color-scheme: light;
+	}
+}
+
+@media (forced-colors: active) {
+	/* stylelint-disable-next-line rule-empty-line-before -- Prettier removes the empty line. */
+	.ran-admin-shell__logo,
+	.ran-author-signature-overview__mark {
+		background: #f0d85a;
+		forced-color-adjust: none;
+	}
+}
+
+/* More room than the shared header has by default. */
+.ran-admin-shell__inner {
+	padding-block: 20px;
+}
+
+.ran-admin-shell__logo {
+	block-size: 40px;
+	inline-size: 40px;
+}
+
+/* Kept at its own size: filling a wide header would enlarge the drawing and cut it off. */
+.ran-admin-shell__background {
+	object-fit: none;
+	object-position: right top;
+}
+
+/* The drawing fades out toward the title, which is on the right in these languages. */
+.rtl .ran-admin-shell__background {
+	transform: scaleX(-1);
+}
+
+/* Handwriting behind a wrapped title looks like a smudge. */
+@media (max-width: 600px) {
+	/* stylelint-disable-next-line rule-empty-line-before -- Prettier removes the empty line. */
+	.ran-admin-shell__background {
+		display: none;
+	}
+}
+
+.ran-author-signature-overview {
+	max-width: 960px;
+}
+
+.ran-author-signature-overview section {
+	margin-block-end: 20px;
+}
+
+.ran-author-signature-overview section h2 {
+	margin-block-start: 0;
+}
+
+.ran-author-signature-overview section p,
+.ran-author-signature-overview section li {
+	max-width: 44rem;
+}
+
+.ran-author-signature-overview__header {
+	align-items: center;
+	border-block-end: 1px solid #dcdcde;
+	display: flex;
+	gap: 16px;
+	margin-block-end: 18px;
+	padding-block-end: 18px;
+}
+
+.ran-author-signature-overview__header h2,
+.ran-author-signature-overview__eyebrow {
+	margin: 0;
+}
+
+.ran-author-signature-overview__eyebrow {
+	color: #6e5c00;
+}
+
+.ran-author-signature-overview__mark {
+	background: #f0d85a;
+	border-radius: 2px;
+	flex: none;
+	padding: 8px;
+}
+
+.ran-author-signature-overview__authors {
+	margin-block-end: 0;
+}
+
+.ran-author-signature-overview__authors li {
+	border-block-start: 1px solid #f0f0f0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	justify-content: space-between;
+	margin: 0;
+	padding-block: 10px;
+}
+
+.ran-author-signature-overview__footer {
+	margin-block: 20px;
+	text-align: center;
+}

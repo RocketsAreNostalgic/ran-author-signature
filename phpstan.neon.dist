@@ -1,0 +1,17 @@
+parameters:
+    level: 5
+    phpVersion: 80000
+    paths:
+        - ran-author-signature.php
+        - includes
+        - blocks
+        - build
+        - scripts
+        - tests
+        - tests/wp-tests-config.php.template
+    scanFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+        - vendor/php-stubs/wordpress-tests-stubs/wordpress-tests-stubs.php
+    bootstrapFiles:
+        - tests/phpstan/bootstrap.php
+    tmpDir: vendor/.cache/phpstan

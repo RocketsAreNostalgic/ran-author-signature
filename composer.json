@@ -1,0 +1,53 @@
+{
+	"name": "rocketsarenostalgic/ran-author-signature",
+	"description": "Development quality tooling for the RAN Author Signature WordPress plugin.",
+	"type": "project",
+	"license": "GPL-2.0-or-later",
+	"repositories": [
+		{
+			"type": "vcs",
+			"url": "https://github.com/RocketsAreNostalgic/ran-coding-standards.git"
+		}
+	],
+	"require": {
+		"php": ">=8.0"
+	},
+	"require-dev": {
+		"php-stubs/wordpress-stubs": "~6.5.0",
+		"php-stubs/wordpress-tests-stubs": "~6.5.0",
+		"phpcompatibility/php-compatibility": "10.0.0-alpha2",
+		"phpcompatibility/phpcompatibility-paragonie": "2.0.0-alpha2",
+		"phpcompatibility/phpcompatibility-wp": "3.0.0-alpha2",
+		"phpstan/phpstan": "^2.1",
+		"phpunit/phpunit": "^9.6",
+		"rocketsarenostalgic/coding-standards": "^2.0",
+		"yoast/phpunit-polyfills": "^3.1"
+	},
+	"scripts": {
+		"lint:syntax": "bash scripts/lint-php.sh",
+		"standards": "phpcs --standard=phpcs.xml.dist",
+		"standards:fix": "phpcbf --standard=phpcs.xml.dist",
+		"test:integration": "phpunit --configuration phpunit.xml.dist",
+		"check": [
+			"@lint:syntax",
+			"@standards",
+			"@test",
+			"@analyze"
+		],
+		"analyze": "@php vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --no-progress --memory-limit=512M",
+		"test": [
+			"bash tests/php-syntax-contract.sh",
+			"python3 tests/standards-contract.py",
+			"@php tests/release-changelog-contract.php"
+		]
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"platform": {
+			"php": "8.0.0"
+		},
+		"sort-packages": true
+	}
+}

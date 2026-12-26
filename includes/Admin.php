@@ -1,0 +1,173 @@
+<?php
+/**
+ * The Settings → RAN Author Signature page.
+ *
+ * @package RAN_Author_Signature
+ */
+
+namespace RAN\AuthorSignature;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Tells administrators how the plugin works and which authors have a signature.
+ */
+final class Admin {
+	/**
+	 * Page slug.
+	 */
+	private const PAGE_SLUG = 'ran-author-signature';
+
+	/**
+	 * Add the page and its link on the Plugins screen.
+	 *
+	 * @return void
+	 */
+	public static function register(): void {
+		add_action( 'admin_menu', array( __CLASS__, 'add_page' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( RAN_AUTHOR_SIGNATURE_PLUGIN_FILE ), array( __CLASS__, 'add_link' ) );
+	}
+
+	/**
+	 * Add the page to the Settings menu.
+	 *
+	 * @return void
+	 */
+	public static function add_page(): void {
+		$name = __( 'RAN Author Signature', 'ran-author-signature' );
+		add_options_page( $name, $name, 'manage_options', self::PAGE_SLUG, array( __CLASS__, 'render' ) );
+	}
+
+	/**
+	 * Add an Overview link to the plugin's row.
+	 *
+	 * @param array<int|string,string> $links Existing links.
+	 * @return array<int|string,string> Links with this one first.
+	 */
+	public static function add_link( $links ): array {
+		$link = sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'options-general.php?page=' . self::PAGE_SLUG ) ), esc_html__( 'Overview', 'ran-author-signature' ) );
+
+		return array_merge( array( $link ), (array) $links );
+	}
+
+	/**
+	 * Load the page's styles.
+	 *
+	 * @param string $hook_suffix Current admin page. Untyped, because any plugin can fire this hook.
+	 * @return void
+	 */
+	public static function enqueue( $hook_suffix ): void {
+		if ( 'settings_page_' . self::PAGE_SLUG !== $hook_suffix ) {
+			return;
+		}
+
+		$url = RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/';
+		wp_enqueue_style( 'ran-author-signature-shell', $url . 'ran-admin-shell.css', array(), RAN_AUTHOR_SIGNATURE_VERSION );
+		wp_enqueue_style( 'ran-author-signature-ui', $url . 'ran-author-signature-ui.css', array(), RAN_AUTHOR_SIGNATURE_VERSION );
+		wp_enqueue_style( 'ran-author-signature-admin', $url . 'admin.css', array( 'ran-author-signature-shell', 'ran-author-signature-ui' ), RAN_AUTHOR_SIGNATURE_VERSION );
+	}
+
+	/**
+	 * Show the page.
+	 *
+	 * @return void
+	 */
+	public static function render(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$page_url          = admin_url( 'options-general.php?page=' . self::PAGE_SLUG );
+		$mark              = RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/ran-author-signature-mark-shell.svg';
+		$ran_admin_shell   = array(
+			'name'               => __( 'RAN Author Signature', 'ran-author-signature' ),
+			'home_url'           => $page_url,
+			'strapline'          => __( 'Rockets Are Nostalgic', 'ran-author-signature' ),
+			'logo'               => array(
+				'url'    => $mark,
+				'width'  => 40,
+				'height' => 40,
+			),
+			'background'         => array(
+				'url'    => RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/ran-author-signature-header.svg',
+				'width'  => 1200,
+				'height' => 84,
+			),
+			'navigation_label'   => __( 'RAN Author Signature', 'ran-author-signature' ),
+			'navigation_variant' => 'thick',
+			'navigation'         => array(
+				array(
+					'label'   => __( 'Overview', 'ran-author-signature' ),
+					'url'     => $page_url,
+					'current' => true,
+				),
+			),
+		);
+		$authors           = get_users(
+			array(
+				'capability' => 'edit_posts',
+				'orderby'    => 'display_name',
+				'number'     => 50,
+			)
+		);
+		?>
+		<div class="ran-admin-shell-notices"><hr class="wp-header-end"></div>
+		<?php include RAN_AUTHOR_SIGNATURE_PLUGIN_DIR . 'includes/generated/ran-admin-shell.php'; ?>
+		<div class="wrap ran-author-signature-overview">
+			<section class="ran-author-signature-ui-card ran-author-signature-ui-box-sizing" aria-labelledby="ran-author-signature-about">
+				<div class="ran-author-signature-ui-card__content">
+					<header class="ran-author-signature-overview__header">
+						<img class="ran-author-signature-overview__mark" src="<?php echo esc_url( $mark ); ?>" width="48" height="48" alt="" />
+						<div>
+							<p class="ran-author-signature-overview__eyebrow"><?php esc_html_e( 'Profile field + block + shortcode', 'ran-author-signature' ); ?></p>
+							<h2 id="ran-author-signature-about"><?php esc_html_e( 'Sign your posts in your own hand', 'ran-author-signature' ); ?></h2>
+						</div>
+					</header>
+					<ol>
+						<li><?php esc_html_e( 'Each author adds their sign-off and a picture of their signature to their profile.', 'ran-author-signature' ); ?></li>
+						<li>
+							<?php
+							printf(
+								/* translators: %s: shortcode. */
+								esc_html__( 'They add the Author Signature block at the end of a post. In the classic editor, use %s.', 'ran-author-signature' ),
+								'<code>[' . esc_html( Blocks::SHORTCODE ) . ']</code>'
+							);
+							?>
+						</li>
+					</ol>
+					<p><?php esc_html_e( 'It always shows the signature of the post’s author, so nobody can sign as someone else.', 'ran-author-signature' ); ?></p>
+					<p><a class="button button-primary" href="<?php echo esc_url( get_edit_profile_url() . '#ran-author-signature' ); ?>"><?php esc_html_e( 'Set up my signature', 'ran-author-signature' ); ?></a></p>
+				</div>
+			</section>
+			<section class="ran-author-signature-ui-card ran-author-signature-ui-box-sizing" aria-labelledby="ran-author-signature-authors">
+				<div class="ran-author-signature-ui-card__content">
+					<h2 id="ran-author-signature-authors"><?php esc_html_e( 'Your authors', 'ran-author-signature' ); ?></h2>
+					<ul class="ran-author-signature-overview__authors">
+						<?php foreach ( $authors as $author ) : ?>
+							<li>
+								<?php if ( current_user_can( 'edit_user', $author->ID ) ) : ?>
+									<a href="<?php echo esc_url( get_edit_user_link( $author->ID ) . '#ran-author-signature' ); ?>"><?php echo esc_html( $author->display_name ); ?></a>
+								<?php else : ?>
+									<?php echo esc_html( $author->display_name ); ?>
+								<?php endif; ?>
+								<span><?php null === Signature::get_image( Signature::get( $author->ID )['image_id'] ) ? esc_html_e( 'Name only', 'ran-author-signature' ) : esc_html_e( 'Has a signature', 'ran-author-signature' ); ?></span>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			</section>
+			<hr>
+			<p class="ran-author-signature-overview__footer">
+				<?php
+				/* translators: %s: current year. */
+				echo esc_html( sprintf( __( 'Copyright © %s', 'ran-author-signature' ), wp_date( 'Y' ) ) );
+				?>
+				<a href="https://github.com/RocketsAreNostalgic/">Rockets Are Nostalgic</a>
+			</p>
+		</div>
+		<?php
+	}
+}

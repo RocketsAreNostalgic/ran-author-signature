@@ -1,0 +1,40 @@
+/*
+ * Author Signature section of the profile screen.
+ *
+ * Loads after the block's stylesheet, which draws the signature itself.
+ */
+
+.ran-author-signature-profile__previews {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+	max-inline-size: 640px;
+}
+
+.ran-author-signature-profile__preview {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	color: #1e1e1e;
+	font-size: 16px;
+	padding: 24px;
+}
+
+.ran-author-signature-profile__preview p {
+	font-size: inherit;
+	margin: 0;
+}
+
+.ran-author-signature-profile__preview.is-dark {
+	background: #16181d;
+	color: #e6e3da;
+}
+
+.ran-author-signature-profile #ran-author-signature-remove {
+	line-height: 40px;
+	margin-inline-start: 12px;
+	vertical-align: middle;
+}
+
+.ran-author-signature-profile #ran-author-signature-remove[hidden] {
+	display: none;
+}

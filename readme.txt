@@ -1,0 +1,103 @@
+=== RAN Author Signature ===
+Contributors: rocketsarenostalgic
+Tags: cover block, background video, video, accessibility, reduced motion
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 8.0
+<!-- x-release-please-start-version -->
+Stable tag: 1.3.4
+<!-- x-release-please-end -->
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A Cover-style block for background video, with a pause button for every visitor and care for anyone sensitive to motion.
+
+== Description ==
+
+RAN Author Signature puts a video or an image behind your words, and gives every visitor a button to pause the video.
+
+If you've used the WordPress Cover block, it will feel familiar. You add your media, choose a focal point, lay a color over it, and put headings, text and buttons on top. We built this one for video, because movement that sets the mood for one person can distract another, or make them feel ill.
+
+= For your visitors =
+
+Suppose your home page opens with a slow film of a theater filling up. Someone who finds it hard to read over can press **Pause**. It stays paused as they move around your site, and every other RAN Author Signature video stops too. If they press **Play**, only that video starts, and any others on the page stay paused.
+
+If someone has asked their device for less motion, the video doesn't start by itself. They see your poster image, if you've added one, and can still choose to play the video.
+
+The WordPress Cover block can show a video too, and since version 7.2 it also stops for people who have asked for less motion. It doesn't have a pause button, so it can't help the people who don't know that setting is there.
+
+= For your design =
+
+This suits the opening banner of a theater, festival, hotel or portfolio site, or any section where you want video behind the words. You can:
+
+* add the same video in more than one format, and browsers use the first one they can play.
+* choose a poster image, which shows before the video plays and whenever it can't.
+* set a background color to show through a transparent video, and a separate color wash to keep your words readable.
+* put the pause button in the corner that suits your layout, or at the top or bottom center.
+
+Height, alignment, spacing, borders, shadows and duotone work much as they do in the Cover block.
+
+= Speed =
+
+The block's script only loads on pages where it has a video. With only an image, there's no script and no button.
+
+= Privacy =
+
+The plugin sets no cookies and contacts no other service. If a visitor pauses a video, that choice is saved in their own browser.
+
+This plugin is made by [Rockets Are Nostalgic](https://rocketsarenostalgic.com/). We also make [other WordPress plugins](https://wordpress.org/plugins/author/rocketsarenostalgic/).
+
+== Installation ==
+
+1. In **Plugins → Add Plugin**, search for "RAN Author Signature", then install and activate it.
+2. In the block editor, add the **RAN Author Signature** block from the Media section.
+3. Choose **Add video**, then add a poster image in the block's settings. Without one, visitors who don't play the video see its first frame, which may be blank. Use still images, because visitors can't pause an animated one.
+
+== Frequently Asked Questions ==
+
+= Can I use a YouTube or Vimeo video? =
+
+No. It plays video files from your media library. The WordPress Cover block can use YouTube and Vimeo.
+
+= Does the video have sound? =
+
+No. It's always muted and it loops.
+
+= Can I hide the pause button? =
+
+Yes, but we'd leave it on. Without it, visitors can't stop the video, and the accessibility guidelines (WCAG 2.2.2) ask for a way to pause movement that starts by itself and lasts more than five seconds.
+
+= Will it change my existing Cover blocks? =
+
+No. It's a separate block, so both can be on the same page. It doesn't convert a Cover block for you.
+
+= What happens if JavaScript is off? =
+
+The video stays paused, and visitors see the poster image or the first frame. The pause button is hidden, because it wouldn't work.
+
+= Does it work with my theme? =
+
+It should. It works in the block editor, where you can choose from your theme's colors and spacing. Until you choose, the words are white on a dark color wash, so they don't depend on your theme's colors.
+
+= Does it work on multisite? =
+
+Yes, on one site or the whole network. If your sites share a domain, such as `example.com/a` and `example.com/b`, pausing a video on one pauses it on the others.
+
+== Screenshots ==
+
+1. A theater's opening banner, with the pause button in the corner.
+2. The same banner for someone who has asked for less motion, showing the poster image and a play button.
+3. The block in the editor, with its poster image and focal point settings.
+
+== Changelog ==
+
+<!-- generated-from: CHANGELOG.md -->
+
+= 1.0.0 =
+* First public release.
+* Adds motion-safe playback, portable block assets, validated positioning controls, and WordPress.org release metadata.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+First public release of RAN Author Signature.

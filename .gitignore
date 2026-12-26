@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.dex/
+*.log
+coverage/
+.phpunit.result.cache
+node_modules/
+vendor/
+test-results/
+playwright-report/
+dist/
