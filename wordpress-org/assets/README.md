@@ -8,7 +8,7 @@ WordPress.org shows these images on the plugin's directory page. Confirm the lic
 
 - `icon.svg`, `icon-128x128.png` and `icon-256x256.png`
 - `banner-772x250.png` and `banner-1544x500.png`
-- `screenshot-1.png`, `screenshot-2.png` and `screenshot-3.png`. Their captions are in `readme.txt`, under **Screenshots**, in the same order. They show a made-up site, and the signature described below. If you retake one, never use a real person's signature.
+- `screenshot-1.png`, `screenshot-2.png` and `screenshot-3.png`. Their captions are in `readme.txt`, under **Screenshots**, in the same order. They show a made-up site, and the signature described below. If you retake one, never use a living person's signature.
 
 The banner and icon are part of a set for RAN plugins, numbered by volume. This one is `0200-06`. The background is yellow (`#f0d85a`) and the ink is dark brown (`#2a2414`). The lettering is Public Sans, which has an open license (SIL OFL 1.1). It's part of the image, so the plugin doesn't load a font. The volume number isn't a font. We drew it.
 
