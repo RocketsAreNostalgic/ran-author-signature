@@ -21,6 +21,11 @@ final class Admin {
 	private const PAGE_SLUG = 'ran-author-signature';
 
 	/**
+	 * How many authors to list.
+	 */
+	private const AUTHORS_SHOWN = 50;
+
+	/**
 	 * Add the page and its link on the Plugins screen.
 	 *
 	 * @return void
@@ -110,7 +115,7 @@ final class Admin {
 			array(
 				'capability' => 'edit_posts',
 				'orderby'    => 'display_name',
-				'number'     => 50,
+				'number'     => self::AUTHORS_SHOWN + 1,
 			)
 		);
 		?>
@@ -138,7 +143,7 @@ final class Admin {
 							?>
 						</li>
 					</ol>
-					<p><?php esc_html_e( 'It always shows the signature of the post’s author, so nobody can sign as someone else.', 'ran-author-signature' ); ?></p>
+					<p><?php esc_html_e( 'It always shows the signature of the post’s author. Nobody can choose someone else’s.', 'ran-author-signature' ); ?></p>
 					<p><a class="button button-primary" href="<?php echo esc_url( get_edit_profile_url() . '#ran-author-signature' ); ?>"><?php esc_html_e( 'Set up my signature', 'ran-author-signature' ); ?></a></p>
 				</div>
 			</section>
@@ -146,7 +151,7 @@ final class Admin {
 				<div class="ran-author-signature-ui-card__content">
 					<h2 id="ran-author-signature-authors"><?php esc_html_e( 'Your authors', 'ran-author-signature' ); ?></h2>
 					<ul class="ran-author-signature-overview__authors">
-						<?php foreach ( $authors as $author ) : ?>
+						<?php foreach ( array_slice( $authors, 0, self::AUTHORS_SHOWN ) as $author ) : ?>
 							<li>
 								<?php if ( current_user_can( 'edit_user', $author->ID ) ) : ?>
 									<a href="<?php echo esc_url( get_edit_user_link( $author->ID ) . '#ran-author-signature' ); ?>"><?php echo esc_html( $author->display_name ); ?></a>
@@ -157,6 +162,9 @@ final class Admin {
 							</li>
 						<?php endforeach; ?>
 					</ul>
+					<?php if ( self::AUTHORS_SHOWN < count( $authors ) ) : ?>
+						<p><a href="<?php echo esc_url( admin_url( 'users.php' ) ); ?>"><?php esc_html_e( 'You have more authors. See everyone in Users', 'ran-author-signature' ); ?></a></p>
+					<?php endif; ?>
 				</div>
 			</section>
 			<hr>

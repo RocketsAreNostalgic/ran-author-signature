@@ -40,14 +40,22 @@ const icon = (
  */
 function Edit({ attributes, setAttributes, context: { postId, postType } }) {
 	const { signOff, showName, tint } = attributes;
-	const authorName = useSelect(
+	const { authorName, savedAuthor } = useSelect(
 		(select) => {
-			const { getEditedEntityRecord, getUser } = select(coreStore);
-			const author =
-				postId &&
-				getEditedEntityRecord('postType', postType, postId)?.author;
+			if (!postId) {
+				return {};
+			}
 
-			return author && getUser(author, { context: 'view' })?.name;
+			const { getEditedEntityRecord, getEntityRecord, getUser } =
+				select(coreStore);
+			const record = ['postType', postType, postId];
+			const author = getEditedEntityRecord(...record)?.author;
+
+			return {
+				authorName:
+					author && getUser(author, { context: 'view' })?.name,
+				savedAuthor: getEntityRecord(...record)?.author,
+			};
 		},
 		[postId, postType]
 	);
@@ -105,6 +113,8 @@ function Edit({ attributes, setAttributes, context: { postId, postType } }) {
 			<div {...useBlockProps()}>
 				{postId ? (
 					<ServerSideRender
+						// The server reads the author from the saved post, so ask again when that changes.
+						key={savedAuthor}
 						block={metadata.name}
 						attributes={attributes}
 						urlQueryArgs={{ post_id: postId }}

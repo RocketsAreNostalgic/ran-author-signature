@@ -28,6 +28,11 @@ final class Signature {
 	public const IMAGE_TYPES = array( 'image/png', 'image/webp' );
 
 	/**
+	 * Width in pixels where there's no stylesheet. Matches style.css.
+	 */
+	private const DISPLAY_WIDTH = 260;
+
+	/**
 	 * Get an author's signature, with defaults for anything they haven't saved.
 	 *
 	 * @param int $user_id Author.
@@ -81,13 +86,15 @@ final class Signature {
 	/**
 	 * Render the signature of a post's author.
 	 *
-	 * The author always comes from the post, so nobody can sign as someone else.
+	 * The author always comes from the post, so nobody can choose someone else's signature.
 	 *
 	 * @param int                                              $post_id Post being signed.
 	 * @param array{signOff?:string,showName?:bool,tint?:bool} $options Choices made for this one signature.
 	 * @return string HTML without a wrapper, or an empty string if the post has no author.
 	 */
 	public static function render_for_post( int $post_id, array $options = array() ): string {
+		// The author of a revision is whoever edited the post.
+		$post_id   = wp_is_post_revision( $post_id ) ? (int) wp_get_post_parent_id( $post_id ) : $post_id;
 		$author_id = (int) get_post_field( 'post_author', $post_id );
 
 		return 0 < $author_id ? self::render( $author_id, $options ) : '';
@@ -113,6 +120,9 @@ final class Signature {
 		$name      = '' !== $signature['name'] ? $signature['name'] : $user->display_name;
 		$sign_off  = trim( (string) ( $options['signOff'] ?? '' ) );
 		$sign_off  = '' !== $sign_off ? $sign_off : $signature['sign_off'];
+		// Otherwise WordPress runs any shortcode typed into a profile, even in posts that are already published.
+		$name      = str_replace( '[', '&#91;', $name );
+		$sign_off  = str_replace( '[', '&#91;', $sign_off );
 		$show_name = ! empty( $options['showName'] );
 		$image     = self::get_image( $signature['image_id'] );
 		$html      = '' !== $sign_off ? '<p class="ran-author-signature__sign-off">' . esc_html( $sign_off ) . '</p>' : '';
@@ -126,37 +136,33 @@ final class Signature {
 			/* translators: %s: author's name. */
 			: sprintf( __( 'Signature of %s', 'ran-author-signature' ), $name );
 
+		$picture = sprintf(
+			'<img class="ran-author-signature__image" src="%1$s" width="%2$d" height="%3$d" alt="%4$s" />',
+			esc_url( $image['url'] ),
+			self::DISPLAY_WIDTH,
+			max( 1, (int) round( self::DISPLAY_WIDTH * $image['height'] / $image['width'] ) ),
+			esc_attr( $label )
+		);
+
+		// Without the stylesheet, as in feeds and emails, the ordinary image shows.
 		if ( ( $options['tint'] ?? true ) && ! $signature['opaque'] && self::can_tint( $image['url'] ) ) {
-			$html .= sprintf(
-				'<span class="ran-author-signature__image is-tinted" role="img" aria-label="%1$s" style="--ran-author-signature-image:url(\'%2$s\');aspect-ratio:%3$d/%4$d"></span>',
-				esc_attr( $label ),
-				esc_url( $image['url'] ),
-				$image['width'],
-				$image['height']
-			);
-		} else {
-			$html .= sprintf(
-				'<img class="ran-author-signature__image" src="%2$s" width="%3$d" height="%4$d" alt="%1$s" />',
-				esc_attr( $label ),
-				esc_url( $image['url'] ),
-				$image['width'],
-				$image['height']
-			);
+			$picture = sprintf( '<span class="ran-author-signature__tint" style="--ran-author-signature-image:url(\'%1$s\')">%2$s</span>', esc_url( $image['url'] ), $picture );
 		}
+
+		$html .= $picture;
 
 		return $show_name ? $html . '<p class="ran-author-signature__name is-printed">' . esc_html( $name ) . '</p>' : $html;
 	}
 
 	/**
-	 * Check whether the signature can take the text color where it's shown.
+	 * Check whether the signature can take the text color.
 	 *
-	 * Feeds have no stylesheet, and browsers refuse to use an image from another domain
-	 * as a mask. Either would leave an empty space, so both get the ordinary image.
+	 * Browsers refuse to use an image from another domain as a mask, which would leave an empty space.
 	 *
 	 * @param string $url Image address.
 	 * @return bool Whether the image can be used as a mask.
 	 */
 	private static function can_tint( string $url ): bool {
-		return ! is_feed() && wp_parse_url( $url, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST );
+		return wp_parse_url( $url, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST );
 	}
 }

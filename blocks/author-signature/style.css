@@ -18,12 +18,23 @@
 	max-inline-size: 100%;
 }
 
-.ran-author-signature__image.is-tinted {
+.ran-author-signature__tint {
 	background-color: currentcolor;
+	display: block;
+	inline-size: 260px;
+	margin-block: 0.5em;
 	mask: var(--ran-author-signature-image) no-repeat center / contain;
+	max-inline-size: 100%;
 
 	/* Browsers leave backgrounds out when printing, and this one is the signature. */
 	print-color-adjust: exact;
+}
+
+/* The mask shows the ink. The image gives it its size, and a description for screen readers. */
+.ran-author-signature__tint .ran-author-signature__image {
+	inline-size: 100%;
+	margin-block: 0;
+	opacity: 0;
 }
 
 .ran-author-signature__name.is-printed {
@@ -37,7 +48,7 @@
 /* Forced colors replace backgrounds, which would hide the signature. */
 @media (forced-colors: active) {
 	/* stylelint-disable-next-line rule-empty-line-before -- Prettier removes the empty line. */
-	.ran-author-signature__image.is-tinted {
+	.ran-author-signature__tint {
 		background-color: CanvasText;
 		forced-color-adjust: none;
 	}

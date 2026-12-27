@@ -31,7 +31,7 @@ final class Blocks {
 	}
 
 	/**
-	 * Render `[ran_author_signature]`, which can have `sign_off` and `show_name="yes"`.
+	 * Render `[ran_author_signature]`, which can have `sign_off`, `show_name="yes"` and `match_text="no"`.
 	 *
 	 * @param array<string,string>|string $attributes Shortcode attributes, or an empty string if there are none.
 	 * @return string Signature of the current post's author.
@@ -39,8 +39,9 @@ final class Blocks {
 	public static function render_shortcode( $attributes ): string {
 		$attributes = shortcode_atts(
 			array(
-				'sign_off'  => '',
-				'show_name' => '',
+				'sign_off'   => '',
+				'show_name'  => 'no',
+				'match_text' => 'yes',
 			),
 			$attributes,
 			self::SHORTCODE
@@ -49,7 +50,8 @@ final class Blocks {
 			(int) get_the_ID(),
 			array(
 				'signOff'  => $attributes['sign_off'],
-				'showName' => wp_validate_boolean( 'yes' === $attributes['show_name'] ? true : $attributes['show_name'] ),
+				'showName' => filter_var( $attributes['show_name'], FILTER_VALIDATE_BOOLEAN ),
+				'tint'     => filter_var( $attributes['match_text'], FILTER_VALIDATE_BOOLEAN ),
 			)
 		);
 
