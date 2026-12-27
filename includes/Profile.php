@@ -102,7 +102,7 @@ final class Profile {
 					<?php if ( current_user_can( 'upload_files' ) ) : ?>
 						<input type="hidden" id="ran-author-signature-image-id" name="<?php echo esc_attr( self::FIELD ); ?>[image_id]" value="<?php echo esc_attr( (string) ( null === $image ? 0 : $signature['image_id'] ) ); ?>"
 							<?php if ( null !== $image ) : ?>
-								data-url="<?php echo esc_url( $image['url'] ); ?>" data-width="<?php echo esc_attr( (string) $image['width'] ); ?>" data-height="<?php echo esc_attr( (string) $image['height'] ); ?>"
+								data-url="<?php echo esc_url( (string) wp_get_attachment_url( $signature['image_id'] ) ); ?>" data-width="<?php echo esc_attr( (string) $image['width'] ); ?>" data-height="<?php echo esc_attr( (string) $image['height'] ); ?>"
 							<?php endif; ?>
 						/>
 						<input type="hidden" id="ran-author-signature-opaque" name="<?php echo esc_attr( self::FIELD ); ?>[opaque]" value="<?php echo esc_attr( $signature['opaque'] ? '1' : '' ); ?>" />

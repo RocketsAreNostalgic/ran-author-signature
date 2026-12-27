@@ -174,10 +174,13 @@
 			Math.floor(pixel / width / size) * columns +
 			Math.floor((pixel % width) / size);
 
+		let total = 0;
+
 		light.forEach((_, pixel) => {
 			const i = pixel * 4;
 			const part = partOf(pixel);
 			light[pixel] = data[i] + data[i + 1] + data[i + 2];
+			total += light[pixel];
 			paper[part] = Math.max(paper[part] ?? 1, light[pixel]);
 		});
 
@@ -188,7 +191,8 @@
 		);
 		const ink = dark.slice().sort()[Math.floor(dark.length * 0.999)];
 
-		if (ink < 90) {
+		// A mostly dark picture is light ink on dark paper, which this can't tell apart.
+		if (ink < 90 || total / light.length < 255) {
 			return null;
 		}
 
@@ -287,7 +291,8 @@
 					return;
 				}
 
-				const solid = await isOpaque(file.url);
+				const solid =
+					file.mime === 'image/jpeg' || (await isOpaque(file.url));
 				opaque.value = solid ? '1' : '';
 				setImage(
 					file,
@@ -308,16 +313,21 @@
 	});
 
 	clear.addEventListener('click', async () => {
+		if (clear.getAttribute('aria-disabled')) {
+			return;
+		}
+
+		// The person may choose another image, or none, before this one is ready.
 		const original = image;
-		const id = imageId.value;
+		clear.setAttribute('aria-disabled', 'true');
 		say(__('Removing the background…', 'ran-author-signature'));
 
 		try {
-			// The saved address can be a smaller copy, so ask for the whole image.
-			const { source_url: url } = await window.wp.apiFetch({
-				path: `/wp/v2/media/${id}`,
-			});
-			const png = await removePaper(url);
+			const png = await removePaper(original.url);
+
+			if (image !== original) {
+				return;
+			}
 
 			if (!png) {
 				say(
@@ -338,11 +348,11 @@
 				body,
 			});
 
-			// The person may have chosen another image while this one uploaded.
 			if (image !== original) {
 				return;
 			}
 
+			const hadFocus = clear.ownerDocument.activeElement === clear;
 			opaque.value = '';
 			setImage(
 				{
@@ -357,8 +367,15 @@
 				),
 				'success'
 			);
-			choose.focus();
+
+			if (hadFocus) {
+				choose.focus();
+			}
 		} catch (error) {
+			if (image !== original) {
+				return;
+			}
+
 			say(
 				sprintf(
 					/* translators: %s: reason, from WordPress or the browser. */
@@ -370,6 +387,8 @@
 				),
 				'error'
 			);
+		} finally {
+			clear.removeAttribute('aria-disabled');
 		}
 	});
 

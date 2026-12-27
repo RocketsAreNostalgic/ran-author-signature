@@ -137,12 +137,12 @@ msgid "Signature image"
 msgstr ""
 
 #: includes/Profile.php:109
-#: assets/profile.js:252
+#: assets/profile.js:256
 msgid "Choose image"
 msgstr ""
 
 #: includes/Profile.php:109
-#: assets/profile.js:251
+#: assets/profile.js:255
 msgid "Replace image"
 msgstr ""
 
@@ -183,45 +183,45 @@ msgstr ""
 msgid "Signature"
 msgstr ""
 
-#: assets/profile.js:271
+#: assets/profile.js:275
 msgid "Choose your signature"
 msgstr ""
 
-#: assets/profile.js:272
+#: assets/profile.js:276
 msgid "Use this image"
 msgstr ""
 
-#: assets/profile.js:281
+#: assets/profile.js:285
 msgid "That file isn’t a JPEG, PNG or WebP image. Your signature hasn’t changed."
 msgstr ""
 
-#: assets/profile.js:295
+#: assets/profile.js:300
 msgid "This image has a solid background, so it appears exactly as it is. If it’s dark ink on plain paper, you can remove the background. Save your profile to keep the image."
 msgstr ""
 
-#: assets/profile.js:299
+#: assets/profile.js:304
 msgid "Image chosen. Save your profile to keep it."
 msgstr ""
 
-#: assets/profile.js:313
+#: assets/profile.js:323
 msgid "Removing the background…"
 msgstr ""
 
-#: assets/profile.js:324
+#: assets/profile.js:334
 msgid "No dark ink found, so nothing has changed. Try a photo of dark ink on plain paper, with the paper filling the picture."
 msgstr ""
 
-#: assets/profile.js:354
+#: assets/profile.js:364
 msgid "Background removed. Check the preview, then save your profile to keep it. The new image is in your Media Library, next to the original."
 msgstr ""
 
 #. translators: %s: reason, from WordPress or the browser.
-#: assets/profile.js:365
+#: assets/profile.js:382
 #, js-format
 msgid "The background couldn’t be removed, so nothing has changed. %s"
 msgstr ""
 
-#: assets/profile.js:380
+#: assets/profile.js:399
 msgid "Image removed. Save your profile to keep this change."
 msgstr ""
 

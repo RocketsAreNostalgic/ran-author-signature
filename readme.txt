@@ -74,7 +74,9 @@ On multisite, only a network administrator can edit other people's accounts. The
 
 = My signature doesn't match the text color. Why? =
 
-Either its background isn't transparent, or your images load from another domain, such as a CDN. Browsers don't allow an image from another domain to be recolored, so it appears in its own ink.
+Its background may not be transparent. If it's a photo or scan, press **Remove background** in your profile.
+
+Or your images may load from another domain, such as a CDN. Browsers don't allow those to be recolored, so the signature appears in its own ink. **Remove background** can't read them either, so prepare the image in an image editor instead.
 
 = My signature is missing from the page. Why? =
 
