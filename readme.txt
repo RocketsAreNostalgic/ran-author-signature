@@ -52,7 +52,7 @@ Sign a sheet of plain white paper with a dark pen, then photograph it in even li
 
 Choose the photo in your profile and press **Remove background**. The plugin takes out the paper, crops the picture to your signature and saves the result as a new image in your Media Library. This happens in your browser, so the photo isn't sent to any other service. Your original photo stays in the Media Library, and you can delete it.
 
-Check the preview before you save. Dark lines on the paper, or the edge of a table, can be mistaken for ink. If that happens, crop the photo or use plainer paper.
+Check the preview before you save. Dark lines on the paper, or the edge of a table, can be mistaken for ink. If that happens, crop the photo or use plainer paper. If thick strokes come out hollow, leave more paper around the signature. If a faint stroke is cut off, sign again with a darker pen.
 
 If you already have an image with a transparent background, use that. Any image should be at least 600 pixels wide.
 
