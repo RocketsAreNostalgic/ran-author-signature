@@ -1,3 +1,5 @@
+![RAN Author Signature. Add your handwritten sign-off to posts and pages.](https://raw.githubusercontent.com/RocketsAreNostalgic/ran-author-signature/main/wordpress-org/assets/banner-1544x500.png)
+
 # RAN Author Signature
 
 **Overview** · Rockets Are Nostalgic
