@@ -318,14 +318,37 @@ class SignatureTest extends \WP_UnitTestCase {
 		$page = get_echo( array( Admin::class, 'render' ) );
 		$this->assertStringContainsString( 'id="ran-author-signature-photo"', $page );
 		$this->assertStringNotContainsString( 'Zelda Quill', $page );
-		$this->assertStringContainsString( 'profile.php?page=', Admin::get_url() );
 
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$this->assertStringContainsString( 'Zelda Quill', get_echo( array( Admin::class, 'render' ) ) );
-		$this->assertStringContainsString( 'users.php?page=', Admin::get_url() );
 
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
 		$this->assertSame( '', get_echo( array( Admin::class, 'render' ) ) );
+	}
+
+	/**
+	 * The shared menu can move the page, so its address and styles work wherever it is.
+	 *
+	 * @return void
+	 */
+	public function test_overview_works_wherever_the_menu_puts_it(): void {
+		unset( $GLOBALS['ran_apps_menu'] );
+		Admin::add_page();
+		$page = $GLOBALS['ran_apps_menu']['pages']['ran-author-signature'];
+		unset( $GLOBALS['ran_apps_menu'] );
+		$this->assertSame( array( 'users.php', 'edit_posts' ), array( $page['parent'], $page['capability'] ) );
+		$this->assertSame( admin_url( 'admin.php?page=ran-author-signature' ), Admin::get_url() );
+
+		Admin::enqueue( 'users.php' );
+		$this->assertFalse( wp_style_is( 'ran-author-signature-shell', 'enqueued' ) );
+		foreach ( array( 'users', 'profile', 'ran-apps' ) as $parent ) {
+			wp_styles()->queue = array();
+			Admin::enqueue( $parent . '_page_ran-author-signature' );
+			$this->assertTrue( wp_style_is( 'ran-author-signature-shell', 'enqueued' ) );
+		}
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'author' ) ) );
+		$this->assertStringContainsString( '>Author Signature ' . RAN_AUTHOR_SIGNATURE_VERSION . '</p>', get_echo( array( Admin::class, 'render' ) ) );
 	}
 
 	/**

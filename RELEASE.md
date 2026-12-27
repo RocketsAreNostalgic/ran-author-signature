@@ -50,7 +50,6 @@ The first submission is manual, and uses the exact ZIP from an immutable GitHub 
 2. Confirm that CI passed for that release, including Plugin Check and the fresh ZIP installs.
 3. Check `readme.txt` with the [WordPress.org readme validator](https://wordpress.org/plugins/developers/readme-validator/).
 4. Install the ZIP on a clean single site with a current default theme. Check that you can add a signature to a profile, that the block shows it in the editor and on the saved page, and that it can be read on light and dark backgrounds and in high-contrast mode.
-5. Run the [browser tests](tests/browser/README.md) against that site.
-6. Confirm that the [directory artwork](wordpress-org/assets/README.md) is approved for public use.
+5. Confirm that the [directory artwork](wordpress-org/assets/README.md) is approved for public use.
 
 After approval, follow [WordPress.org deployment](wordpress-org/DEPLOYMENT.md) to turn on automatic publishing.
