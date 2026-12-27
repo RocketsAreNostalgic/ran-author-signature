@@ -49,7 +49,6 @@
 /* These languages have their own drawing, because a mirrored signature reads backward. */
 .rtl .ran-admin-shell__background {
 	object-position: left top;
-	transform: none;
 }
 
 /* Handwriting behind a wrapped title looks like a smudge. */

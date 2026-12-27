@@ -47,12 +47,12 @@ final class Admin {
 	}
 
 	/**
-	 * Get the page's address. It follows the menu, as add_users_page() does.
+	 * Get the page's address. WordPress shows Profile instead of Users to people who can't list users.
 	 *
 	 * @return string Address.
 	 */
 	public static function get_url(): string {
-		return admin_url( ( current_user_can( 'edit_users' ) ? 'users.php' : 'profile.php' ) . '?page=' . self::PAGE_SLUG );
+		return admin_url( ( current_user_can( 'list_users' ) ? 'users.php' : 'profile.php' ) . '?page=' . self::PAGE_SLUG );
 	}
 
 	/**

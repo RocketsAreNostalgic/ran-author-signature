@@ -320,9 +320,7 @@ class SignatureTest extends \WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'Zelda Quill', $page );
 		$this->assertStringContainsString( 'profile.php?page=', Admin::get_url() );
 
-		$administrator = self::factory()->user->create( array( 'role' => 'administrator' ) );
-		grant_super_admin( $administrator );
-		wp_set_current_user( $administrator );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$this->assertStringContainsString( 'Zelda Quill', get_echo( array( Admin::class, 'render' ) ) );
 		$this->assertStringContainsString( 'users.php?page=', Admin::get_url() );
 
