@@ -6,9 +6,16 @@
 	"title": "Author Signature",
 	"category": "text",
 	"description": "Shows the post author’s sign-off and handwritten signature.",
-	"keywords": ["sign-off", "signature", "author"],
+	"keywords": [
+		"sign-off",
+		"signature",
+		"author"
+	],
 	"textdomain": "ran-author-signature",
-	"usesContext": ["postId", "postType"],
+	"usesContext": [
+		"postId",
+		"postType"
+	],
 	"attributes": {
 		"signOff": {
 			"type": "string",

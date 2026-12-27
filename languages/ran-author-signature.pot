@@ -126,7 +126,7 @@ msgid "Copyright © %s"
 msgstr ""
 
 #: includes/Profile.php:73
-#: blocks/author-signature/index.js:126
+#: blocks/author-signature/index.js:131
 msgid "Author Signature"
 msgstr ""
 
@@ -135,7 +135,7 @@ msgid "Add the Author Signature block to a post and this is what readers see."
 msgstr ""
 
 #: includes/Profile.php:77
-#: blocks/author-signature/index.js:80
+#: blocks/author-signature/index.js:85
 msgid "Sign-off"
 msgstr ""
 
@@ -212,7 +212,7 @@ msgid "All the best,"
 msgstr ""
 
 #: includes/Signature.php:135
-#: blocks/author-signature/index.js:66
+#: blocks/author-signature/index.js:71
 msgid "Signature"
 msgstr ""
 
@@ -258,31 +258,31 @@ msgstr ""
 msgid "Image removed. Save your profile to keep this change."
 msgstr ""
 
-#: blocks/author-signature/index.js:71
+#: blocks/author-signature/index.js:76
 msgid "Always the author of the post. To change it, change the author."
 msgstr ""
 
-#: blocks/author-signature/index.js:81
+#: blocks/author-signature/index.js:86
 msgid "For this post only. Leave it empty to use the one in the author’s profile."
 msgstr ""
 
-#: blocks/author-signature/index.js:90
+#: blocks/author-signature/index.js:95
 msgid "Print the name"
 msgstr ""
 
-#: blocks/author-signature/index.js:91
+#: blocks/author-signature/index.js:96
 msgid "Adds the author’s name under the signature."
 msgstr ""
 
-#: blocks/author-signature/index.js:100
+#: blocks/author-signature/index.js:105
 msgid "Match the text color"
 msgstr ""
 
-#: blocks/author-signature/index.js:104
+#: blocks/author-signature/index.js:109
 msgid "Keeps the signature readable on any background. Turn it off to show the ink in its own color."
 msgstr ""
 
-#: blocks/author-signature/index.js:127
+#: blocks/author-signature/index.js:132
 msgid "Shows the signature of each post’s author."
 msgstr ""
 

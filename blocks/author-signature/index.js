@@ -16,8 +16,13 @@ import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 import ServerSideRender from '@wordpress/server-side-render';
 
-import metadata from './block.json';
 import './style.css';
+
+/**
+ * Block name, as declared in `block.json`. WordPress supplies the rest of that file's settings, and importing it
+ * here would put the plugin's version in the built script, where a release doesn't update it.
+ */
+const BLOCK_NAME = 'ran/author-signature';
 
 const icon = (
 	<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -115,7 +120,7 @@ function Edit({ attributes, setAttributes, context: { postId, postType } }) {
 					<ServerSideRender
 						// The server reads the author from the saved post, so ask again when that changes.
 						key={savedAuthor}
-						block={metadata.name}
+						block={BLOCK_NAME}
 						attributes={attributes}
 						urlQueryArgs={{ post_id: postId }}
 						skipBlockSupportAttributes
@@ -135,4 +140,4 @@ function Edit({ attributes, setAttributes, context: { postId, postType } }) {
 	);
 }
 
-registerBlockType(metadata, { icon, edit: Edit });
+registerBlockType(BLOCK_NAME, { icon, edit: Edit });

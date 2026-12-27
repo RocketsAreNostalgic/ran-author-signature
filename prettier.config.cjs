@@ -7,10 +7,11 @@ module.exports = {
 	overrides: [
 		...(ranPrettier.overrides || []),
 		{
-			// Release Please's JSON updater emits this metadata array multiline.
+			// Release Please writes this file the way JSON.stringify does, with
+			// every list on several lines.
 			files: 'blocks/author-signature/block.json',
 			options: {
-				printWidth: 60,
+				parser: 'json-stringify',
 			},
 		},
 	],
