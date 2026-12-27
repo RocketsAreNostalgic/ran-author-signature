@@ -17,8 +17,8 @@ msgstr ""
 #. Plugin Name of the plugin
 #: ran-author-signature.php
 #: includes/Admin.php:45
-#: includes/Admin.php:91
-#: includes/Admin.php:104
+#: includes/Admin.php:100
+#: includes/Admin.php:113
 msgid "RAN Author Signature"
 msgstr ""
 
@@ -34,7 +34,7 @@ msgstr ""
 
 #. Author of the plugin
 #: ran-author-signature.php
-#: includes/Admin.php:93
+#: includes/Admin.php:102
 msgid "Rockets Are Nostalgic"
 msgstr ""
 
@@ -43,55 +43,84 @@ msgstr ""
 msgid "https://github.com/RocketsAreNostalgic/"
 msgstr ""
 
-#: includes/Admin.php:56
-#: includes/Admin.php:108
+#: includes/Admin.php:65
+#: includes/Admin.php:117
 msgid "Overview"
 msgstr ""
 
-#: includes/Admin.php:130
+#: includes/Admin.php:139
 msgid "Profile field + block + shortcode"
 msgstr ""
 
-#: includes/Admin.php:131
+#: includes/Admin.php:140
 msgid "Sign your posts in your own hand"
 msgstr ""
 
-#: includes/Admin.php:135
+#: includes/Admin.php:144
 msgid "Each author adds their sign-off and a picture of their signature to their profile."
 msgstr ""
 
 #. translators: %s: shortcode.
-#: includes/Admin.php:140
+#: includes/Admin.php:149
 #, php-format
 msgid "They add the Author Signature block at the end of a post. In the classic editor, use %s."
 msgstr ""
 
-#: includes/Admin.php:146
+#: includes/Admin.php:155
 msgid "It always shows the signature of the post’s author. Nobody can choose someone else’s."
 msgstr ""
 
-#: includes/Admin.php:147
+#: includes/Admin.php:156
 msgid "Set up my signature"
 msgstr ""
 
-#: includes/Admin.php:152
-msgid "Your authors"
+#: includes/Admin.php:161
+#: includes/Profile.php:112
+msgid "How to take the best photo"
 msgstr ""
 
-#: includes/Admin.php:161
-msgid "Name only"
+#: includes/Admin.php:162
+msgid "Sign a sheet of paper, take a photo and choose it in your profile. Then press Remove background, and only the ink is left. These make the biggest difference:"
 msgstr ""
 
-#: includes/Admin.php:161
-msgid "Has a signature"
+#: includes/Admin.php:164
+msgid "Sign with a dark pen on plain white paper. Pale ink is hard to tell from a shadow."
+msgstr ""
+
+#: includes/Admin.php:165
+msgid "Fill the photo with paper. The edge of a table can be mistaken for ink."
 msgstr ""
 
 #: includes/Admin.php:166
+msgid "Keep your signature to about half the width of the photo. With too little paper around it, thick strokes can come out hollow."
+msgstr ""
+
+#: includes/Admin.php:167
+msgid "Use even light, such as daylight from a window, and keep your shadow off the paper."
+msgstr ""
+
+#: includes/Admin.php:169
+msgid "If strokes are missing or there are extra marks in the preview, take another photo. Your original stays in the Media Library."
+msgstr ""
+
+#: includes/Admin.php:175
+msgid "Your authors"
+msgstr ""
+
+#: includes/Admin.php:184
+msgid "Name only"
+msgstr ""
+
+#: includes/Admin.php:184
+msgid "Has a signature"
+msgstr ""
+
+#: includes/Admin.php:189
 msgid "You have more authors. See everyone in Users"
 msgstr ""
 
 #. translators: %s: current year.
-#: includes/Admin.php:174
+#: includes/Admin.php:198
 #, php-format
 msgid "Copyright © %s"
 msgstr ""
@@ -154,23 +183,27 @@ msgstr ""
 msgid "A photo or scan of dark ink on plain paper, or an image with a transparent background. Use a JPEG, PNG or WebP at least 600 pixels wide."
 msgstr ""
 
-#: includes/Profile.php:114
+#: includes/Profile.php:112
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/Profile.php:115
 msgid "This image has a solid background, so it appears exactly as it is. If it’s dark ink on plain paper, you can remove the background."
 msgstr ""
 
-#: includes/Profile.php:117
+#: includes/Profile.php:118
 msgid "Remove background"
 msgstr ""
 
-#: includes/Profile.php:119
+#: includes/Profile.php:120
 msgid "Your account can’t upload images, so your posts show your name instead. An administrator can add your signature here. On a multisite network, that’s a network administrator."
 msgstr ""
 
-#: includes/Profile.php:121
+#: includes/Profile.php:122
 msgid "An administrator can change this image for you. On a multisite network, that’s a network administrator."
 msgstr ""
 
-#: includes/Profile.php:128
+#: includes/Profile.php:129
 msgid "Preview"
 msgstr ""
 
@@ -208,11 +241,11 @@ msgid "Removing the background…"
 msgstr ""
 
 #: assets/profile.js:334
-msgid "No dark ink found, so nothing has changed. Try a photo of dark ink on plain paper, with the paper filling the picture."
+msgid "No dark ink found, so nothing has changed. Follow “How to take the best photo” above, then try again."
 msgstr ""
 
 #: assets/profile.js:364
-msgid "Background removed. Check the preview, then save your profile to keep it. The new image is in your Media Library, next to the original."
+msgid "Background removed. Check the preview, then save your profile to keep it. If strokes are missing or there are extra marks, take another photo. The new image is in your Media Library, next to the original."
 msgstr ""
 
 #. translators: %s: reason, from WordPress or the browser.

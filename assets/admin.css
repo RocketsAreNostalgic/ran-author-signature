@@ -46,9 +46,10 @@
 	object-position: right top;
 }
 
-/* The drawing fades out toward the title, which is on the right in these languages. */
+/* These languages have their own drawing, because a mirrored signature reads backward. */
 .rtl .ran-admin-shell__background {
-	transform: scaleX(-1);
+	object-position: left top;
+	transform: none;
 }
 
 /* Handwriting behind a wrapped title looks like a smudge. */

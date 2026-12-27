@@ -332,7 +332,7 @@
 			if (!png) {
 				say(
 					__(
-						'No dark ink found, so nothing has changed. Try a photo of dark ink on plain paper, with the paper filling the picture.',
+						'No dark ink found, so nothing has changed. Follow “How to take the best photo” above, then try again.',
 						'ran-author-signature'
 					),
 					'error'
@@ -362,7 +362,7 @@
 					height: file.media_details.height,
 				},
 				__(
-					'Background removed. Check the preview, then save your profile to keep it. The new image is in your Media Library, next to the original.',
+					'Background removed. Check the preview, then save your profile to keep it. If strokes are missing or there are extra marks, take another photo. The new image is in your Media Library, next to the original.',
 					'ran-author-signature'
 				),
 				'success'

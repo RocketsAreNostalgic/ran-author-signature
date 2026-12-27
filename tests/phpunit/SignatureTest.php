@@ -7,6 +7,7 @@
 
 namespace RAN\AuthorSignature\Tests;
 
+use RAN\AuthorSignature\Admin;
 use RAN\AuthorSignature\Profile;
 use RAN\AuthorSignature\Signature;
 
@@ -300,6 +301,33 @@ class SignatureTest extends \WP_UnitTestCase {
 
 		$this->expectException( \WPDieException::class );
 		Profile::save( $this->author );
+	}
+
+	/**
+	 * Authors can open the overview for its photo tips, but not see who else writes here.
+	 */
+	public function test_authors_see_the_photo_tips_but_not_other_authors(): void {
+		self::factory()->user->create(
+			array(
+				'role'         => 'editor',
+				'display_name' => 'Zelda Quill',
+			)
+		);
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'author' ) ) );
+		$page = get_echo( array( Admin::class, 'render' ) );
+		$this->assertStringContainsString( 'id="ran-author-signature-photo"', $page );
+		$this->assertStringNotContainsString( 'Zelda Quill', $page );
+		$this->assertStringContainsString( 'profile.php?page=', Admin::get_url() );
+
+		$administrator = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		grant_super_admin( $administrator );
+		wp_set_current_user( $administrator );
+		$this->assertStringContainsString( 'Zelda Quill', get_echo( array( Admin::class, 'render' ) ) );
+		$this->assertStringContainsString( 'users.php?page=', Admin::get_url() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+		$this->assertSame( '', get_echo( array( Admin::class, 'render' ) ) );
 	}
 
 	/**

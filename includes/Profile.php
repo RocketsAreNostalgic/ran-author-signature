@@ -109,6 +109,7 @@ final class Profile {
 						<button type="button" class="button hide-if-no-js" id="ran-author-signature-choose" aria-describedby="ran-author-signature-image-help"><?php null === $image ? esc_html_e( 'Choose image', 'ran-author-signature' ) : esc_html_e( 'Replace image', 'ran-author-signature' ); ?></button>
 						<button type="button" class="button-link button-link-delete hide-if-no-js" id="ran-author-signature-remove" <?php echo null === $image ? 'hidden' : ''; ?>><?php esc_html_e( 'Remove image', 'ran-author-signature' ); ?></button>
 						<p class="description" id="ran-author-signature-image-help"><?php esc_html_e( 'A photo or scan of dark ink on plain paper, or an image with a transparent background. Use a JPEG, PNG or WebP at least 600 pixels wide.', 'ran-author-signature' ); ?></p>
+						<p><a href="<?php echo esc_url( Admin::get_url() . '#ran-author-signature-photo' ); ?>" target="_blank"><?php esc_html_e( 'How to take the best photo', 'ran-author-signature' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'ran-author-signature' ); ?></span><span aria-hidden="true" class="dashicons dashicons-external"></span></a></p>
 						<div id="ran-author-signature-status" role="status">
 							<?php if ( null !== $image && $signature['opaque'] ) : ?>
 								<div class="notice notice-info inline"><p><?php esc_html_e( 'This image has a solid background, so it appears exactly as it is. If it’s dark ink on plain paper, you can remove the background.', 'ran-author-signature' ); ?></p></div>
