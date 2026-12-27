@@ -1,6 +1,6 @@
 <?php
 /**
- * The Settings → RAN Author Signature page.
+ * The Users → RAN Author Signature page. People who can't manage users find it under Profile.
  *
  * @package RAN_Author_Signature
  */
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Tells administrators how the plugin works and which authors have a signature.
+ * Tells authors how to sign their posts, and shows administrators who has a signature.
  */
 final class Admin {
 	/**
@@ -37,13 +37,22 @@ final class Admin {
 	}
 
 	/**
-	 * Add the page to the Settings menu.
+	 * Add the page to the Users menu, or to Profile for people who can't manage users.
 	 *
 	 * @return void
 	 */
 	public static function add_page(): void {
 		$name = __( 'RAN Author Signature', 'ran-author-signature' );
-		add_options_page( $name, $name, 'manage_options', self::PAGE_SLUG, array( __CLASS__, 'render' ) );
+		add_users_page( $name, $name, 'edit_posts', self::PAGE_SLUG, array( __CLASS__, 'render' ) );
+	}
+
+	/**
+	 * Get the page's address. WordPress shows Profile instead of Users to people who can't list users.
+	 *
+	 * @return string Address.
+	 */
+	public static function get_url(): string {
+		return admin_url( ( current_user_can( 'list_users' ) ? 'users.php' : 'profile.php' ) . '?page=' . self::PAGE_SLUG );
 	}
 
 	/**
@@ -53,7 +62,7 @@ final class Admin {
 	 * @return array<int|string,string> Links with this one first.
 	 */
 	public static function add_link( $links ): array {
-		$link = sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'options-general.php?page=' . self::PAGE_SLUG ) ), esc_html__( 'Overview', 'ran-author-signature' ) );
+		$link = sprintf( '<a href="%s">%s</a>', esc_url( self::get_url() ), esc_html__( 'Overview', 'ran-author-signature' ) );
 
 		return array_merge( array( $link ), (array) $links );
 	}
@@ -65,7 +74,7 @@ final class Admin {
 	 * @return void
 	 */
 	public static function enqueue( $hook_suffix ): void {
-		if ( 'settings_page_' . self::PAGE_SLUG !== $hook_suffix ) {
+		if ( ! in_array( $hook_suffix, array( 'users_page_' . self::PAGE_SLUG, 'profile_page_' . self::PAGE_SLUG ), true ) ) {
 			return;
 		}
 
@@ -81,11 +90,11 @@ final class Admin {
 	 * @return void
 	 */
 	public static function render(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'edit_posts' ) ) {
 			return;
 		}
 
-		$page_url        = admin_url( 'options-general.php?page=' . self::PAGE_SLUG );
+		$page_url        = self::get_url();
 		$mark            = RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/ran-author-signature-mark-shell.svg';
 		$ran_admin_shell = array(
 			'name'               => __( 'RAN Author Signature', 'ran-author-signature' ),
@@ -97,7 +106,7 @@ final class Admin {
 				'height' => 40,
 			),
 			'background'         => array(
-				'url'    => RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/ran-author-signature-header.svg',
+				'url'    => RAN_AUTHOR_SIGNATURE_PLUGIN_URL . ( is_rtl() ? 'assets/ran-author-signature-header-rtl.svg' : 'assets/ran-author-signature-header.svg' ),
 				'width'  => 1200,
 				'height' => 84,
 			),
@@ -111,7 +120,7 @@ final class Admin {
 				),
 			),
 		);
-		$authors         = get_users(
+		$authors         = ! current_user_can( 'list_users' ) ? array() : get_users(
 			array(
 				'capability' => 'edit_posts',
 				'orderby'    => 'display_name',
@@ -147,6 +156,20 @@ final class Admin {
 					<p><a class="button button-primary" href="<?php echo esc_url( get_edit_profile_url() . '#ran-author-signature' ); ?>"><?php esc_html_e( 'Set up my signature', 'ran-author-signature' ); ?></a></p>
 				</div>
 			</section>
+			<section class="ran-author-signature-ui-card ran-author-signature-ui-box-sizing" id="ran-author-signature-photo" aria-labelledby="ran-author-signature-photo-title">
+				<div class="ran-author-signature-ui-card__content">
+					<h2 id="ran-author-signature-photo-title"><?php esc_html_e( 'How to take the best photo', 'ran-author-signature' ); ?></h2>
+					<p><?php esc_html_e( 'Sign a sheet of paper, take a photo and choose it in your profile. Then press Remove background, and only the ink is left. These make the biggest difference:', 'ran-author-signature' ); ?></p>
+					<ul class="ul-disc">
+						<li><?php esc_html_e( 'Sign with a dark pen on plain white paper. Pale ink is hard to tell from a shadow.', 'ran-author-signature' ); ?></li>
+						<li><?php esc_html_e( 'Fill the photo with paper. The edge of a table can be mistaken for ink.', 'ran-author-signature' ); ?></li>
+						<li><?php esc_html_e( 'Keep your signature to about half the width of the photo. With too little paper around it, thick strokes can come out hollow.', 'ran-author-signature' ); ?></li>
+						<li><?php esc_html_e( 'Use even light, such as daylight from a window, and keep your shadow off the paper.', 'ran-author-signature' ); ?></li>
+					</ul>
+					<p><?php esc_html_e( 'If strokes are missing or there are extra marks in the preview, take another photo. Your original stays in the Media Library.', 'ran-author-signature' ); ?></p>
+				</div>
+			</section>
+			<?php if ( array() !== $authors ) : ?>
 			<section class="ran-author-signature-ui-card ran-author-signature-ui-box-sizing" aria-labelledby="ran-author-signature-authors">
 				<div class="ran-author-signature-ui-card__content">
 					<h2 id="ran-author-signature-authors"><?php esc_html_e( 'Your authors', 'ran-author-signature' ); ?></h2>
@@ -167,6 +190,7 @@ final class Admin {
 					<?php endif; ?>
 				</div>
 			</section>
+			<?php endif; ?>
 			<hr>
 			<p class="ran-author-signature-overview__footer">
 				<?php

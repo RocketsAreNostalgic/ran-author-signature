@@ -16,7 +16,7 @@ Add your handwritten sign-off to posts and pages.
 
 RAN Author Signature lets the people who write for your site end a post the way they'd end a letter, with a few words and their own signature.
 
-Each author adds a picture of their signature to their WordPress profile once. After that, they put the **Author Signature** block at the end of a post, and it shows their sign-off with their signature under it. It suits a letter from the editor, a note from a theater's director, or any post that comes from a person and not a company.
+Each author adds a picture of their signature to their WordPress profile once. A phone photo of ink on paper is enough, because the plugin can remove the paper. After that, they put the **Author Signature** block at the end of a post, and it shows their sign-off with their signature under it. It suits a letter from the editor, a note from a theater's director, or any post that comes from a person and not a company.
 
 = It always belongs to the author =
 
@@ -48,7 +48,18 @@ This plugin is made by [Rockets Are Nostalgic](https://rocketsarenostalgic.com/)
 
 = How do I make an image of my signature? =
 
-Sign a sheet of white paper with a dark pen, and photograph or scan it. Remove the background in an image editor, crop it close, and save it as a PNG or WebP at least 600 pixels wide. The background has to be transparent, or the signature can't take your text color. If it isn't, your profile tells you, and the image appears exactly as it is.
+Photograph it, or scan it. These make the biggest difference to a photo:
+
+* Sign with a dark pen on plain white paper. Pale ink is hard to tell from a shadow.
+* Fill the photo with paper. The edge of a table can be mistaken for ink.
+* Keep your signature to about half the width of the photo. With too little paper around it, thick strokes can come out hollow.
+* Use even light, such as daylight from a window, and keep your shadow off the paper.
+
+Choose the photo in your profile and press **Remove background**. The plugin takes out the paper, crops the picture to your signature and saves the result as a new image in your Media Library. This happens in your browser, so the photo isn't sent to any other service. Your original photo stays in the Media Library, and you can delete it.
+
+Check the preview before you save. If strokes are missing or there are extra marks, try another photo. The same tips are in **Users → RAN Author Signature**, or under **Profile** if you're not an administrator.
+
+If you already have an image with a transparent background, use that. Any image should be at least 600 pixels wide.
 
 = Can I use it without the block editor? =
 
@@ -68,7 +79,9 @@ On multisite, only a network administrator can edit other people's accounts. The
 
 = My signature doesn't match the text color. Why? =
 
-Either its background isn't transparent, or your images load from another domain, such as a CDN. Browsers don't allow an image from another domain to be recolored, so it appears in its own ink.
+Its background may not be transparent. If it's a photo or scan, press **Remove background** in your profile.
+
+Or your images may load from another domain, such as a CDN. Browsers don't allow those to be recolored, so the signature appears in its own ink. **Remove background** can't read them either, so prepare the image in an image editor instead.
 
 = My signature is missing from the page. Why? =
 

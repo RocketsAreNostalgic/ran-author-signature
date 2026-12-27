@@ -7,6 +7,7 @@
 
 namespace RAN\AuthorSignature\Tests;
 
+use RAN\AuthorSignature\Admin;
 use RAN\AuthorSignature\Profile;
 use RAN\AuthorSignature\Signature;
 
@@ -232,15 +233,25 @@ class SignatureTest extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * A file that isn't a PNG or WebP is never saved as a signature.
+	 * A photo can be a signature, but a file that isn't an image can't.
 	 *
 	 * @return void
 	 */
 	public function test_other_files_are_refused(): void {
 		$file = self::factory()->attachment->create( array( 'post_mime_type' => 'application/pdf' ) );
 
-		$this->submit( $this->author, array( 'image_id' => (string) $file ) );
+		$photo = $this->create_image();
+		wp_update_post(
+			array(
+				'ID'             => $photo,
+				'post_mime_type' => 'image/jpeg',
+			)
+		);
 
+		$this->submit( $this->author, array( 'image_id' => (string) $photo ) );
+		$this->assertSame( $photo, Signature::get( $this->author )['image_id'] );
+
+		$this->submit( $this->author, array( 'image_id' => (string) $file ) );
 		$this->assertSame( 0, Signature::get( $this->author )['image_id'] );
 	}
 
@@ -290,6 +301,31 @@ class SignatureTest extends \WP_UnitTestCase {
 
 		$this->expectException( \WPDieException::class );
 		Profile::save( $this->author );
+	}
+
+	/**
+	 * Authors can open the overview for its photo tips, but not see who else writes here.
+	 */
+	public function test_authors_see_the_photo_tips_but_not_other_authors(): void {
+		self::factory()->user->create(
+			array(
+				'role'         => 'editor',
+				'display_name' => 'Zelda Quill',
+			)
+		);
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'author' ) ) );
+		$page = get_echo( array( Admin::class, 'render' ) );
+		$this->assertStringContainsString( 'id="ran-author-signature-photo"', $page );
+		$this->assertStringNotContainsString( 'Zelda Quill', $page );
+		$this->assertStringContainsString( 'profile.php?page=', Admin::get_url() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$this->assertStringContainsString( 'Zelda Quill', get_echo( array( Admin::class, 'render' ) ) );
+		$this->assertStringContainsString( 'users.php?page=', Admin::get_url() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+		$this->assertSame( '', get_echo( array( Admin::class, 'render' ) ) );
 	}
 
 	/**
