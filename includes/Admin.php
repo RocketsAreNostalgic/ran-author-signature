@@ -1,6 +1,6 @@
 <?php
 /**
- * The Users → RAN Author Signature page. People who can't manage users find it under Profile.
+ * The overview page, under Users, Profile or RAN Apps. The shared menu decides which.
  *
  * @package RAN_Author_Signature
  */
@@ -37,22 +37,29 @@ final class Admin {
 	}
 
 	/**
-	 * Add the page to the Users menu, or to Profile for people who can't manage users.
+	 * Add the page to RAN Apps for people with other RAN pages, or to Users, which is Profile for people who can't manage users.
 	 *
 	 * @return void
 	 */
 	public static function add_page(): void {
-		$name = __( 'RAN Author Signature', 'ran-author-signature' );
-		add_users_page( $name, $name, 'edit_posts', self::PAGE_SLUG, array( __CLASS__, 'render' ) );
+		$ran_admin_shell_menu_page = array(
+			'slug'        => self::PAGE_SLUG,
+			'title'       => __( 'RAN Author Signature', 'ran-author-signature' ),
+			'short_title' => __( 'Author Signature', 'ran-author-signature' ),
+			'capability'  => 'edit_posts',
+			'callback'    => array( __CLASS__, 'render' ),
+			'parent'      => 'users.php',
+		);
+		include RAN_AUTHOR_SIGNATURE_PLUGIN_DIR . 'includes/generated/ran-admin-shell-menu.php';
 	}
 
 	/**
-	 * Get the page's address. WordPress shows Profile instead of Users to people who can't list users.
+	 * Get the page's address, which is the same wherever it is in the menu.
 	 *
 	 * @return string Address.
 	 */
 	public static function get_url(): string {
-		return admin_url( ( current_user_can( 'list_users' ) ? 'users.php' : 'profile.php' ) . '?page=' . self::PAGE_SLUG );
+		return admin_url( 'admin.php?page=' . self::PAGE_SLUG );
 	}
 
 	/**
@@ -74,7 +81,7 @@ final class Admin {
 	 * @return void
 	 */
 	public static function enqueue( $hook_suffix ): void {
-		if ( ! in_array( $hook_suffix, array( 'users_page_' . self::PAGE_SLUG, 'profile_page_' . self::PAGE_SLUG ), true ) ) {
+		if ( ! str_ends_with( (string) $hook_suffix, '_page_' . self::PAGE_SLUG ) ) {
 			return;
 		}
 
@@ -191,14 +198,13 @@ final class Admin {
 				</div>
 			</section>
 			<?php endif; ?>
-			<hr>
-			<p class="ran-author-signature-overview__footer">
-				<?php
-				/* translators: %s: current year. */
-				echo esc_html( sprintf( __( 'Copyright © %s', 'ran-author-signature' ), wp_date( 'Y' ) ) );
-				?>
-				<a href="https://github.com/RocketsAreNostalgic/">Rockets Are Nostalgic</a>
-			</p>
+			<?php
+			$ran_admin_shell_footer = array(
+				'name'    => __( 'Author Signature', 'ran-author-signature' ),
+				'version' => RAN_AUTHOR_SIGNATURE_VERSION,
+			);
+			include RAN_AUTHOR_SIGNATURE_PLUGIN_DIR . 'includes/generated/ran-admin-shell-footer.php';
+			?>
 		</div>
 		<?php
 	}

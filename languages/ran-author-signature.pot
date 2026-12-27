@@ -16,9 +16,9 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: ran-author-signature.php
-#: includes/Admin.php:45
-#: includes/Admin.php:100
-#: includes/Admin.php:113
+#: includes/Admin.php:47
+#: includes/Admin.php:107
+#: includes/Admin.php:120
 msgid "RAN Author Signature"
 msgstr ""
 
@@ -34,7 +34,7 @@ msgstr ""
 
 #. Author of the plugin
 #: ran-author-signature.php
-#: includes/Admin.php:102
+#: includes/Admin.php:109
 msgid "Rockets Are Nostalgic"
 msgstr ""
 
@@ -43,91 +43,87 @@ msgstr ""
 msgid "https://github.com/RocketsAreNostalgic/"
 msgstr ""
 
-#: includes/Admin.php:65
-#: includes/Admin.php:117
+#: includes/Admin.php:48
+#: includes/Admin.php:203
+#: includes/Profile.php:73
+#: blocks/author-signature/index.js:131
+msgid "Author Signature"
+msgstr ""
+
+#: includes/Admin.php:72
+#: includes/Admin.php:124
 msgid "Overview"
 msgstr ""
 
-#: includes/Admin.php:139
+#: includes/Admin.php:146
 msgid "Profile field + block + shortcode"
 msgstr ""
 
-#: includes/Admin.php:140
+#: includes/Admin.php:147
 msgid "Sign your posts in your own hand"
 msgstr ""
 
-#: includes/Admin.php:144
+#: includes/Admin.php:151
 msgid "Each author adds their sign-off and a picture of their signature to their profile."
 msgstr ""
 
 #. translators: %s: shortcode.
-#: includes/Admin.php:149
+#: includes/Admin.php:156
 #, php-format
 msgid "They add the Author Signature block at the end of a post. In the classic editor, use %s."
 msgstr ""
 
-#: includes/Admin.php:155
+#: includes/Admin.php:162
 msgid "It always shows the signature of the post’s author. Nobody can choose someone else’s."
 msgstr ""
 
-#: includes/Admin.php:156
+#: includes/Admin.php:163
 msgid "Set up my signature"
 msgstr ""
 
-#: includes/Admin.php:161
+#: includes/Admin.php:168
 #: includes/Profile.php:112
 msgid "How to take the best photo"
 msgstr ""
 
-#: includes/Admin.php:162
+#: includes/Admin.php:169
 msgid "Sign a sheet of paper, take a photo and choose it in your profile. Then press Remove background, and only the ink is left. These make the biggest difference:"
 msgstr ""
 
-#: includes/Admin.php:164
+#: includes/Admin.php:171
 msgid "Sign with a dark pen on plain white paper. Pale ink is hard to tell from a shadow."
 msgstr ""
 
-#: includes/Admin.php:165
+#: includes/Admin.php:172
 msgid "Fill the photo with paper. The edge of a table can be mistaken for ink."
 msgstr ""
 
-#: includes/Admin.php:166
+#: includes/Admin.php:173
 msgid "Keep your signature to about half the width of the photo. With too little paper around it, thick strokes can come out hollow."
 msgstr ""
 
-#: includes/Admin.php:167
+#: includes/Admin.php:174
 msgid "Use even light, such as daylight from a window, and keep your shadow off the paper."
 msgstr ""
 
-#: includes/Admin.php:169
+#: includes/Admin.php:176
 msgid "If strokes are missing or there are extra marks in the preview, take another photo. Your original stays in the Media Library."
 msgstr ""
 
-#: includes/Admin.php:175
+#: includes/Admin.php:182
 msgid "Your authors"
 msgstr ""
 
-#: includes/Admin.php:184
+#: includes/Admin.php:191
 msgid "Name only"
 msgstr ""
 
-#: includes/Admin.php:184
+#: includes/Admin.php:191
 msgid "Has a signature"
 msgstr ""
 
-#: includes/Admin.php:189
+#: includes/Admin.php:196
 msgid "You have more authors. See everyone in Users"
-msgstr ""
-
-#. translators: %s: current year.
-#: includes/Admin.php:198
-#, php-format
-msgid "Copyright © %s"
-msgstr ""
-
-#: includes/Profile.php:73
-#: blocks/author-signature/index.js:131
-msgid "Author Signature"
 msgstr ""
 
 #: includes/Profile.php:74
