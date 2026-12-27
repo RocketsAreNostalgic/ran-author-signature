@@ -99,6 +99,12 @@ The signatures disappear from your posts, and everyone's saved sign-offs are del
 
 The block's script is minified. Its readable source is in the plugin's `blocks` folder, and the build command is [on GitHub](https://github.com/RocketsAreNostalgic/ran-author-signature).
 
+== Screenshots ==
+
+1. A letter from a theater's director, ending with a sign-off and signature.
+2. The signature in the author's profile, with a preview on light and dark backgrounds.
+3. The block in the editor, with its settings.
+
 == Changelog ==
 
 <!-- generated-from: CHANGELOG.md -->
