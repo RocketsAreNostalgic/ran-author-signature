@@ -57,7 +57,7 @@ Photograph it, or scan it. These make the biggest difference to a photo:
 
 Choose the photo in your profile and press **Remove background**. The plugin takes out the paper, crops the picture to your signature and saves the result as a new image in your Media Library. This happens in your browser, so the photo isn't sent to any other service. Your original photo stays in the Media Library, and you can delete it.
 
-Check the preview before you save. If strokes are missing or there are extra marks, try another photo. The same tips are in **Users → RAN Author Signature**, or under **Profile** if you're not an administrator. If you use more than one of our plugins, look under **RAN Apps** instead.
+Check the preview before you save. If strokes are missing or there are extra marks, try another photo. The same tips are in **Users → RAN Author Signature**, or under **Profile** if you're not an administrator. If you have a **RAN Apps** menu, look there instead.
 
 If you already have an image with a transparent background, use that. Any image should be at least 600 pixels wide.
 
