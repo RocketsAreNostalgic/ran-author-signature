@@ -158,6 +158,83 @@ class SignatureTest extends \WP_UnitTestCase {
 	}
 
 	/**
+	 * A sign-off that isn't given comes from the profile, and an empty one means none.
+	 *
+	 * @dataProvider data_sign_offs
+	 *
+	 * @param string $attributes Block attributes.
+	 * @param string $shortcode  Shortcode attributes.
+	 * @param string $expected   Sign-off that readers see.
+	 * @return void
+	 */
+	public function test_sign_off_can_be_changed_or_left_out( string $attributes, string $shortcode, string $expected ): void {
+		$this->save_signature( array( 'sign_off' => 'Yours,' ) );
+		$expected = '' === $expected ? '' : '<p class="ran-author-signature__sign-off">' . $expected . '</p>';
+
+		foreach ( array( $this->render_block( $attributes ), do_shortcode( '[ran_author_signature' . $shortcode . ']' ) ) as $html ) {
+			$this->assertStringContainsString( 'alt="Signature of Ada Lovelace"', $html );
+			$this->assertStringStartsWith( '<div class="wp-block-ran-author-signature">' . $expected . '<span', $html );
+		}
+	}
+
+	/**
+	 * Ways to give a sign-off, or not to.
+	 *
+	 * @return array<string,array{0:string,1:string,2:string}>
+	 */
+	public static function data_sign_offs(): array {
+		return array(
+			'not given'   => array( '{}', '', 'Yours,' ),
+			'given'       => array( '{"signOff":"Bye,"}', ' sign_off="Bye,"', 'Bye,' ),
+			'empty'       => array( '{"signOff":""}', ' sign_off=""', '' ),
+			'spaces only' => array( '{"signOff":"  "}', ' sign_off="  "', '' ),
+		);
+	}
+
+	/**
+	 * The editor gets the sign-off of the post's author, whoever is editing. Readers of the REST API don't.
+	 *
+	 * @return void
+	 */
+	public function test_only_people_editing_a_post_can_read_its_authors_sign_off(): void {
+		$this->save_signature( array( 'sign_off' => 'Yours,' ) );
+		$post = self::factory()->post->create( array( 'post_author' => $this->author ) );
+		$read = static function ( string $context ) use ( $post ) {
+			$request = new \WP_REST_Request( 'GET', '/wp/v2/posts/' . $post );
+			$request->set_param( 'context', $context );
+
+			return rest_do_request( $request );
+		};
+
+		$this->assertSame( 401, $read( 'edit' )->get_status() );
+		$this->assertArrayNotHasKey( 'ran_author_signature_sign_off', $read( 'view' )->get_data() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'contributor' ) ) );
+		$this->assertSame( 403, $read( 'edit' )->get_status() );
+		$this->assertArrayNotHasKey( 'ran_author_signature_sign_off', $read( 'view' )->get_data() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$this->assertSame( 'Yours,', $read( 'edit' )->get_data()['ran_author_signature_sign_off'] );
+
+		wp_update_post(
+			array(
+				'ID'          => $post,
+				'post_author' => self::factory()->user->create( array( 'role' => 'author' ) ),
+			)
+		);
+		$this->assertSame( 'All the best,', $read( 'edit' )->get_data()['ran_author_signature_sign_off'] );
+
+		// Without an author there's no sign-off to show, and the editor's own must not take its place.
+		wp_update_post(
+			array(
+				'ID'          => $post,
+				'post_author' => 0,
+			)
+		);
+		$this->assertNull( $read( 'edit' )->get_data()['ran_author_signature_sign_off'] );
+	}
+
+	/**
 	 * What an author types is only ever text, in every place it's printed.
 	 *
 	 * @return void

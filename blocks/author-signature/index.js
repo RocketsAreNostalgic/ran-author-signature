@@ -6,6 +6,8 @@
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { registerBlockType } from '@wordpress/blocks';
 import {
+	BaseControl,
+	Button,
 	PanelBody,
 	Placeholder,
 	TextControl,
@@ -13,6 +15,7 @@ import {
 } from '@wordpress/components';
 import { store as coreStore } from '@wordpress/core-data';
 import { useSelect } from '@wordpress/data';
+import { useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import ServerSideRender from '@wordpress/server-side-render';
 
@@ -37,15 +40,22 @@ const icon = (
 /**
  * Show the signature and its settings.
  *
- * @param {Object}                                              props               Block props.
- * @param {{signOff: string, showName: boolean, tint: boolean}} props.attributes    Saved choices.
- * @param {Function}                                            props.setAttributes Saves choices.
- * @param {{postId?: number, postType?: string}}                props.context       Post the block is in.
+ * @param {Object}                                                        props               Block props.
+ * @param {{signOff?: string, showName: boolean, tint: boolean}}          props.attributes    Saved choices. Without `signOff`, it's the profile's.
+ * @param {Function}                                                      props.setAttributes Saves choices.
+ * @param {{postId?: number|string, postType?: string, queryId?: number}} props.context       Post the block is in.
  * @return {Element} Block preview and settings.
  */
-function Edit({ attributes, setAttributes, context: { postId, postType } }) {
+function Edit({
+	attributes,
+	setAttributes,
+	context: { postId, postType, queryId },
+}) {
 	const { signOff, showName, tint } = attributes;
-	const { authorName, savedAuthor } = useSelect(
+	const signOffRef = useRef();
+	// In a template or a list of posts, one setting covers posts by many authors.
+	const isShared = !postId || Number.isFinite(queryId);
+	const { authorName, savedAuthor, profileSignOff } = useSelect(
 		(select) => {
 			if (!postId) {
 				return {};
@@ -55,15 +65,35 @@ function Edit({ attributes, setAttributes, context: { postId, postType } }) {
 				select(coreStore);
 			const record = ['postType', postType, postId];
 			const author = getEditedEntityRecord(...record)?.author;
+			const saved = getEntityRecord(...record);
 
 			return {
 				authorName:
 					author && getUser(author, { context: 'view' })?.name,
-				savedAuthor: getEntityRecord(...record)?.author,
+				savedAuthor: saved?.author,
+				profileSignOff: saved?.ran_author_signature_sign_off,
 			};
 		},
 		[postId, postType]
 	);
+	const shownSignOff = signOff ?? (isShared ? '' : profileSignOff);
+	let signOffHelp = isShared
+		? __(
+				'From each author’s profile. Type one to use it for every author.',
+				'ran-author-signature'
+			)
+		: __(
+				'From the author’s profile. Change it here, or clear it for none.',
+				'ran-author-signature'
+			);
+	if (signOff !== undefined) {
+		signOffHelp = signOff.trim()
+			? __(
+					'Used here instead of the one in the author’s profile.',
+					'ran-author-signature'
+				)
+			: __('No sign-off here.', 'ran-author-signature');
+	}
 
 	return (
 		<>
@@ -82,14 +112,32 @@ function Edit({ attributes, setAttributes, context: { postId, postType } }) {
 					<TextControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
+						ref={signOffRef}
 						label={__('Sign-off', 'ran-author-signature')}
-						help={__(
-							'For this post only. Leave it empty to use the one in the author’s profile.',
-							'ran-author-signature'
-						)}
-						value={signOff}
+						help={signOffHelp}
+						value={shownSignOff ?? ''}
+						// Until the profile's sign-off is known, an empty field would look like none.
+						disabled={typeof shownSignOff !== 'string'}
 						onChange={(value) => setAttributes({ signOff: value })}
 					/>
+					{signOff !== undefined && (
+						<BaseControl __nextHasNoMarginBottom>
+							<Button
+								size="small"
+								variant="secondary"
+								onClick={() => {
+									setAttributes({ signOff: undefined });
+									// This button goes, so move the focus to the field.
+									signOffRef.current.focus();
+								}}
+							>
+								{__(
+									'Use the profile’s sign-off',
+									'ran-author-signature'
+								)}
+							</Button>
+						</BaseControl>
+					)}
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={__('Print the name', 'ran-author-signature')}

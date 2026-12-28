@@ -61,6 +61,10 @@ Check the preview before you save. If strokes are missing or there are extra mar
 
 If you already have an image with a transparent background, use that. Any image should be at least 600 pixels wide.
 
+= Can I change the sign-off for one post, or leave it out? =
+
+Yes. The block's **Sign-off** setting shows the one in the author's profile. Change it for that post, or clear it to have none. **Use the profile's sign-off** puts it back. To have none in any of your posts, clear it in your profile.
+
 = Can I use it without the block editor? =
 
 Yes, with a shortcode. This one uses your saved sign-off:
@@ -70,6 +74,8 @@ Yes, with a shortcode. This one uses your saved sign-off:
 This one changes the sign-off for a single post and prints your name below:
 
 `[ran_author_signature sign_off="See you there," show_name="yes"]`
+
+To leave the sign-off out, use `sign_off=""`.
 
 = Why can't I upload an image? =
 
@@ -114,6 +120,7 @@ The block's script is minified. Its readable source is in the plugin's `blocks` 
 * If you can open pages for more than one of our plugins, they're now together under RAN Apps in the sidebar.
 * `show_name="no"` in the shortcode now leaves the name out. Before, it was printed anyway.
 * To show your signature in its own ink with the shortcode, add `match_text="no"`. The block already had a setting for this.
+* The block's **Sign-off** setting now shows the sign-off that's in use. Clear it, or use `sign_off=""` in the shortcode, to leave the sign-off out of one post.
 * The signature now appears in emails and reader views too.
 * When you change a post's author and save, the editor now shows the new author's signature.
 * The preview in your profile no longer goes blank as you type if your image is on another domain.
