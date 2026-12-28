@@ -45,7 +45,7 @@ Without `sign_off`, it uses the one in the author's profile. Add `match_text="no
 
 ## Limits worth knowing first
 
-- **It always uses the post's author.** Nobody can choose someone else's signature, in the block or the shortcode.
+- **It always uses the post's author,** whoever adds the block or shortcode. If you change the author, the signature changes too.
 - **The background has to be transparent for the signature to match your text.** **Remove background** in the profile does this for a photo or scan of dark ink on plain paper. It runs in the browser, and saves a new image next to the original. A table edge can be mistaken for ink, and a signature that fills the photo can lose the middle of its thick strokes. The overview page (**Users → RAN Author Signature**, or under **Profile** for people who can't manage users, or **RAN Apps → Author Signature** if you have that menu) has tips for taking the photo, and the profile has a preview to check before saving. By default the signature takes the color of the text around it, by using the image as a CSS mask. A solid background would become a solid block, so the plugin shows that image as it is.
 - **Images on another domain keep their own ink.** Browsers don't allow them as masks. This affects sites that load images from a CDN. If a CDN plugin moves the images after the page is built, the signature can go missing. Turn off **Match the text color** in the block, or use `match_text="no"`.
 - **Contributors can't upload an image,** because WordPress doesn't let them upload files. An administrator can add one to their account. On multisite, that has to be a network administrator, using that site's own **Users** screen. Until then, their posts show their name.

@@ -86,7 +86,7 @@ final class Signature {
 	/**
 	 * Render the signature of a post's author.
 	 *
-	 * The author always comes from the post, so nobody can choose someone else's signature.
+	 * The author always comes from the post, whoever added the block or shortcode.
 	 *
 	 * @param int                                              $post_id Post being signed.
 	 * @param array{signOff?:string,showName?:bool,tint?:bool} $options Choices made for this one signature.

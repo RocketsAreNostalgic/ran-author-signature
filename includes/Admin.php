@@ -159,7 +159,7 @@ final class Admin {
 							?>
 						</li>
 					</ol>
-					<p><?php esc_html_e( 'It always shows the signature of the post’s author. Nobody can choose someone else’s.', 'ran-author-signature' ); ?></p>
+					<p><?php esc_html_e( 'It always shows the signature of the post’s author, whoever adds it. If you change the author, the signature changes too.', 'ran-author-signature' ); ?></p>
 					<p><a class="button button-primary" href="<?php echo esc_url( get_edit_profile_url() . '#ran-author-signature' ); ?>"><?php esc_html_e( 'Set up my signature', 'ran-author-signature' ); ?></a></p>
 				</div>
 			</section>

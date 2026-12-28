@@ -74,7 +74,7 @@ msgid "They add the Author Signature block at the end of a post. In the classic 
 msgstr ""
 
 #: includes/Admin.php:162
-msgid "It always shows the signature of the post’s author. Nobody can choose someone else’s."
+msgid "It always shows the signature of the post’s author, whoever adds it. If you change the author, the signature changes too."
 msgstr ""
 
 #: includes/Admin.php:163

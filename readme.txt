@@ -18,9 +18,9 @@ RAN Author Signature lets the people who write for your site end a post the way 
 
 Each author adds a picture of their signature to their WordPress profile once. A phone photo of ink on paper is enough, because the plugin can remove the paper. After that, they put the **Author Signature** block at the end of a post, and it shows their sign-off with their signature under it. It suits a letter from the editor, a note from a theater's director, or any post that comes from a person and not a company.
 
-= It always belongs to the author =
+= It always follows the post's author =
 
-The signature comes from the post's author, whoever adds the block. Nobody can choose someone else's, and if you change the author, the signature changes too.
+The signature comes from the post's author, whoever adds the block. If you change the author, the signature changes too.
 
 An author who hasn't added a picture still gets a sign-off, with their name in place of the signature.
 
@@ -107,4 +107,18 @@ The block's script is minified. Its readable source is in the plugin's `blocks` 
 
 == Changelog ==
 
-<!-- generated-from: CHANGELOG.md -->
+= 0.2.0 =
+* You can use a photo of your signature. Press **Remove background** in your profile, and the plugin takes out the paper, crops the picture to your signature and saves it as a new image. Your original photo stays in your Media Library.
+* JPEG images work too, with or without removing the background.
+* The plugin's page now has tips for taking a good photo, and authors can open it too. It's moved from **Settings** to **Users**, or **Profile** if you're not an administrator.
+* If you can open pages for more than one of our plugins, they're now together under RAN Apps in the sidebar.
+* `show_name="no"` in the shortcode now leaves the name out. Before, it was printed anyway.
+* To show your signature in its own ink with the shortcode, add `match_text="no"`. The block already had a setting for this.
+* The signature now appears in emails and reader views too.
+* When you change a post's author and save, the editor now shows the new author's signature.
+* The preview in your profile no longer goes blank as you type if your image is on another domain.
+
+= 0.1.0 =
+* The first version, with the Author Signature block, a shortcode, and a sign-off and signature in each author's profile.
+
+See the [full history on GitHub](https://github.com/RocketsAreNostalgic/ran-author-signature/blob/main/CHANGELOG.md).
