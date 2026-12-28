@@ -4,7 +4,7 @@
  * Plugin URI: https://github.com/RocketsAreNostalgic/ran-author-signature
  * Description: Lets each author add their handwritten signature and sign-off to their posts, with a block or a shortcode.
  * x-release-please-start-version
- * Version: 0.1.0
+ * Version: 0.2.0
  * x-release-please-end
  * Author: Rockets Are Nostalgic
  * Author URI: https://github.com/RocketsAreNostalgic/
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar -- Release Please marker.
-define( 'RAN_AUTHOR_SIGNATURE_VERSION', '0.1.0' ); // x-release-please-version
+define( 'RAN_AUTHOR_SIGNATURE_VERSION', '0.2.0' ); // x-release-please-version
 define( 'RAN_AUTHOR_SIGNATURE_PLUGIN_FILE', __FILE__ );
 define( 'RAN_AUTHOR_SIGNATURE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RAN_AUTHOR_SIGNATURE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
