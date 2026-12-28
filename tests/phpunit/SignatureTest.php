@@ -38,13 +38,17 @@ class SignatureTest extends \WP_UnitTestCase {
 	}
 
 	/**
-	 * Forget the submitted form.
+	 * Forget the submitted form and the language.
 	 *
 	 * @return void
 	 */
 	public function tear_down(): void {
 		$_POST    = array();
 		$_REQUEST = array();
+		unset( $_GET['_locale'], $_SERVER['HTTP_ACCEPT'] );
+		get_post_type_object( 'post' )->template = array();
+		unload_textdomain( 'ran-author-signature', true );
+		\WP_Translation_Controller::get_instance()->set_locale( 'en_US' );
 		parent::tear_down();
 	}
 
@@ -255,6 +259,82 @@ class SignatureTest extends \WP_UnitTestCase {
 	}
 
 	/**
+	 * Wherever someone reads the default sign-off, it's in the site's language. The rest of the admin is in theirs.
+	 *
+	 * @dataProvider data_languages
+	 *
+	 * @param string $site     Site's language.
+	 * @param string $user     Language of the person editing.
+	 * @param string $sign_off Default sign-off that readers see.
+	 * @param string $label    Label of the profile field, for the person editing.
+	 * @return void
+	 */
+	public function test_default_sign_off_is_in_the_sites_language( string $site, string $user, string $sign_off, string $label ): void {
+		$this->add_german();
+		add_filter( 'locale', static fn() => $site );
+		update_user_meta( $this->author, 'locale', $user );
+		wp_set_current_user( $this->author );
+		get_post_type_object( 'post' )->template = array( array( 'core/quote' ) );
+
+		$this->go_to_post();
+		$post = get_the_ID();
+		$this->start_request( $site );
+		$this->assertStringContainsString( $sign_off, $this->render_block() );
+
+		set_current_screen( 'profile.php' );
+		$this->start_request( $user );
+		$profile = get_echo( array( Profile::class, 'render' ), array( get_userdata( $this->author ) ) );
+		$this->assertStringContainsString( 'value="' . $sign_off . '"', $profile );
+		$this->assertSame( 3, substr_count( $profile, $sign_off ) );
+		$this->assertStringContainsString( '>' . $label . '</label>', $profile );
+
+		set_current_screen( 'front' );
+		$_GET['_locale']        = 'user';
+		$_SERVER['HTTP_ACCEPT'] = 'application/json';
+		$this->start_request( $user );
+		$request = new \WP_REST_Request( 'GET', '/wp/v2/posts/' . $post );
+		$request->set_param( 'context', 'edit' );
+		$this->assertSame( $sign_off, rest_do_request( $request )->get_data()['ran_author_signature_sign_off'] );
+		$request = new \WP_REST_Request( 'GET', '/wp/v2/block-renderer/ran/author-signature' );
+		$request->set_query_params(
+			array(
+				'context' => 'edit',
+				'post_id' => $post,
+			)
+		);
+		$this->assertStringContainsString( $sign_off, rest_do_request( $request )->get_data()['rendered'] );
+
+		$this->assertSame( $label, __( 'Sign-off', 'ran-author-signature' ) );
+		// Switching WordPress's own language would undo what other plugins changed in the built-in post types.
+		$this->assertSame( array( array( 'core/quote' ) ), get_post_type_object( 'post' )->template );
+	}
+
+	/**
+	 * A site and an editor with different languages.
+	 *
+	 * @return array<string,array{0:string,1:string,2:string,3:string}>
+	 */
+	public static function data_languages(): array {
+		return array(
+			'German editor on an English site' => array( 'en_US', 'de_DE', 'All the best,', 'Grußformel' ),
+			'English editor on a German site'  => array( 'de_DE', 'en_US', 'Viele Grüße,', 'Sign-off' ),
+		);
+	}
+
+	/**
+	 * Readers keep the language that another plugin chose for the page.
+	 *
+	 * @return void
+	 */
+	public function test_readers_keep_the_language_of_a_translated_page(): void {
+		$this->add_german();
+		add_filter( 'determine_locale', static fn() => 'de_DE' );
+		$this->start_request( 'de_DE' );
+
+		$this->assertStringContainsString( 'Viele Grüße,', $this->render_block() );
+	}
+
+	/**
 	 * A revision is signed by the post's author, not by whoever edited it.
 	 *
 	 * @return void
@@ -456,6 +536,29 @@ class SignatureTest extends \WP_UnitTestCase {
 
 		$this->assertFalse( get_user_option( Signature::OPTION, $this->author ) );
 		$this->assertInstanceOf( \WP_Post::class, get_post( $image ) );
+	}
+
+	/**
+	 * Give the plugin a made-up German translation.
+	 *
+	 * @return void
+	 */
+	private function add_german(): void {
+		$directory = get_temp_dir();
+		file_put_contents( $directory . 'ran-author-signature-de_DE.l10n.php', "<?php return array( 'messages' => array( 'All the best,' => 'Viele Grüße,', 'Sign-off' => 'Grußformel' ) );" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- A temporary file for this test.
+		$GLOBALS['wp_textdomain_registry']->set( 'ran-author-signature', 'de_DE', $directory );
+	}
+
+	/**
+	 * Start again with no translations loaded, as WordPress does for each request.
+	 *
+	 * @param string $locale Language WordPress should use for it.
+	 * @return void
+	 */
+	private function start_request( string $locale ): void {
+		$this->assertSame( $locale, determine_locale() );
+		unload_textdomain( 'ran-author-signature', true );
+		\WP_Translation_Controller::get_instance()->set_locale( $locale );
 	}
 
 	/**

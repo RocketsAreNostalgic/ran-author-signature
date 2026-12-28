@@ -51,12 +51,28 @@ final class Signature {
 	}
 
 	/**
-	 * Get the sign-off for authors who haven't chosen one.
+	 * Get the sign-off for authors who haven't chosen one, in the language readers see.
+	 *
+	 * WordPress uses the language of the person editing in the admin and the editor's requests. Its switch_to_locale()
+	 * would register the built-in post types again, losing what other plugins added to them, so this reads the site's
+	 * translation without it.
 	 *
 	 * @return string Sign-off.
 	 */
 	private static function get_default_sign_off(): string {
-		return __( 'All the best,', 'ran-author-signature' );
+		$locale = get_locale();
+		if ( determine_locale() === $locale || ! ( is_admin() || isset( $_GET['_locale'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only says which language the editor asked for.
+			return __( 'All the best,', 'ran-author-signature' );
+		}
+
+		$translations = \WP_Translation_Controller::get_instance();
+		$file         = $GLOBALS['wp_textdomain_registry']->get( 'ran-author-signature', $locale ) . 'ran-author-signature-' . $locale;
+		if ( ! $translations->load_file( $file . '.l10n.php', 'ran-author-signature', $locale ) ) {
+			$translations->load_file( $file . '.mo', 'ran-author-signature', $locale );
+		}
+
+		$sign_off = $translations->translate( 'All the best,', '', 'ran-author-signature', $locale );
+		return false === $sign_off ? 'All the best,' : $sign_off;
 	}
 
 	/**
