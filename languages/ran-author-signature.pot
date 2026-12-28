@@ -160,7 +160,7 @@ msgstr ""
 #. translators: %s: author's name.
 #: includes/Profile.php:93
 #: includes/Signature.php:152
-#: assets/profile.js:62
+#: assets/profile.js:63
 #, php-format,js-format
 msgid "Signature of %s"
 msgstr ""
@@ -170,12 +170,12 @@ msgid "Signature image"
 msgstr ""
 
 #: includes/Profile.php:109
-#: assets/profile.js:256
+#: assets/profile.js:257
 msgid "Choose image"
 msgstr ""
 
 #: includes/Profile.php:109
-#: assets/profile.js:255
+#: assets/profile.js:256
 msgid "Replace image"
 msgstr ""
 
@@ -220,45 +220,45 @@ msgstr ""
 msgid "Signature"
 msgstr ""
 
-#: assets/profile.js:275
+#: assets/profile.js:276
 msgid "Choose your signature"
 msgstr ""
 
-#: assets/profile.js:276
+#: assets/profile.js:277
 msgid "Use this image"
 msgstr ""
 
-#: assets/profile.js:285
+#: assets/profile.js:286
 msgid "That file isn’t a JPEG, PNG or WebP image. Your signature hasn’t changed."
 msgstr ""
 
-#: assets/profile.js:300
+#: assets/profile.js:301
 msgid "This image has a solid background, so it appears exactly as it is. If it’s dark ink on plain paper, you can remove the background. Save your profile to keep the image."
 msgstr ""
 
-#: assets/profile.js:304
+#: assets/profile.js:305
 msgid "Image chosen. Save your profile to keep it."
 msgstr ""
 
-#: assets/profile.js:323
+#: assets/profile.js:324
 msgid "Removing the background…"
 msgstr ""
 
-#: assets/profile.js:334
+#: assets/profile.js:335
 msgid "No dark ink found, so nothing has changed. Follow “How to take the best photo” above, then try again."
 msgstr ""
 
-#: assets/profile.js:364
+#: assets/profile.js:365
 msgid "Background removed. Check the preview, then save your profile to keep it. If strokes are missing or there are extra marks, take another photo. The new image is in your Media Library, next to the original."
 msgstr ""
 
 #. translators: %s: reason, from WordPress or the browser.
-#: assets/profile.js:382
+#: assets/profile.js:383
 #, js-format
 msgid "The background couldn’t be removed, so nothing has changed. %s"
 msgstr ""
 
-#: assets/profile.js:399
+#: assets/profile.js:400
 msgid "Image removed. Save your profile to keep this change."
 msgstr ""
 

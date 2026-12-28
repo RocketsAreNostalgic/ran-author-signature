@@ -1,8 +1,9 @@
 /**
  * Author Signature section of the profile screen: the image picker and the live preview.
  *
- * Works on the fields and previews that includes/Profile.php prints. Nothing is saved
- * until the person presses the profile's own button.
+ * Works on the fields and previews that includes/Profile.php prints. The profile only
+ * changes when the person presses its own button. "Remove background" saves a new image
+ * in the Media Library straight away.
  */
 (() => {
 	const { __, sprintf } = window.wp.i18n;
