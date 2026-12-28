@@ -418,10 +418,12 @@ class SignatureTest extends \WP_UnitTestCase {
 
 		Admin::enqueue( 'users.php' );
 		$this->assertFalse( wp_style_is( 'ran-author-signature-shell', 'enqueued' ) );
+		$this->assertFalse( wp_style_is( 'ran-author-signature-shell-transitions', 'enqueued' ) );
 		foreach ( array( 'users', 'profile', 'ran-apps' ) as $parent ) {
 			wp_styles()->queue = array();
 			Admin::enqueue( $parent . '_page_ran-author-signature' );
 			$this->assertTrue( wp_style_is( 'ran-author-signature-shell', 'enqueued' ) );
+			$this->assertTrue( wp_style_is( 'ran-author-signature-shell-transitions', 'enqueued' ) );
 		}
 
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'author' ) ) );

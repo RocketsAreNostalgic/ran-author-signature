@@ -17,8 +17,8 @@ msgstr ""
 #. Plugin Name of the plugin
 #: ran-author-signature.php
 #: includes/Admin.php:47
-#: includes/Admin.php:107
-#: includes/Admin.php:120
+#: includes/Admin.php:109
+#: includes/Admin.php:122
 msgid "RAN Author Signature"
 msgstr ""
 
@@ -34,7 +34,7 @@ msgstr ""
 
 #. Author of the plugin
 #: ran-author-signature.php
-#: includes/Admin.php:109
+#: includes/Admin.php:111
 msgid "Rockets Are Nostalgic"
 msgstr ""
 
@@ -44,85 +44,89 @@ msgid "https://github.com/RocketsAreNostalgic/"
 msgstr ""
 
 #: includes/Admin.php:48
-#: includes/Admin.php:203
+#: includes/Admin.php:205
 #: includes/Profile.php:73
 #: blocks/author-signature/index.js:179
 msgid "Author Signature"
 msgstr ""
 
-#: includes/Admin.php:72
-#: includes/Admin.php:124
+#: includes/Admin.php:49
+msgid "RAN Apps"
+msgstr ""
+
+#: includes/Admin.php:73
+#: includes/Admin.php:126
 msgid "Overview"
 msgstr ""
 
-#: includes/Admin.php:146
+#: includes/Admin.php:148
 msgid "Profile field + block + shortcode"
 msgstr ""
 
-#: includes/Admin.php:147
+#: includes/Admin.php:149
 msgid "Sign your posts in your own hand"
 msgstr ""
 
-#: includes/Admin.php:151
+#: includes/Admin.php:153
 msgid "Each author adds their sign-off and a picture of their signature to their profile."
 msgstr ""
 
 #. translators: %s: shortcode.
-#: includes/Admin.php:156
+#: includes/Admin.php:158
 #, php-format
 msgid "They add the Author Signature block at the end of a post. In the classic editor, use %s."
 msgstr ""
 
-#: includes/Admin.php:162
+#: includes/Admin.php:164
 msgid "It always shows the signature of the post’s author, whoever adds it. If you change the author, the signature changes too."
 msgstr ""
 
-#: includes/Admin.php:163
+#: includes/Admin.php:165
 msgid "Set up my signature"
 msgstr ""
 
-#: includes/Admin.php:168
+#: includes/Admin.php:170
 #: includes/Profile.php:112
 msgid "How to take the best photo"
 msgstr ""
 
-#: includes/Admin.php:169
+#: includes/Admin.php:171
 msgid "Sign a sheet of paper, take a photo and choose it in your profile. Then press Remove background, and only the ink is left. These make the biggest difference:"
 msgstr ""
 
-#: includes/Admin.php:171
+#: includes/Admin.php:173
 msgid "Sign with a dark pen on plain white paper. Pale ink is hard to tell from a shadow."
 msgstr ""
 
-#: includes/Admin.php:172
+#: includes/Admin.php:174
 msgid "Fill the photo with paper. The edge of a table can be mistaken for ink."
 msgstr ""
 
-#: includes/Admin.php:173
+#: includes/Admin.php:175
 msgid "Keep your signature to about half the width of the photo. With too little paper around it, thick strokes can come out hollow."
 msgstr ""
 
-#: includes/Admin.php:174
+#: includes/Admin.php:176
 msgid "Use even light, such as daylight from a window, and keep your shadow off the paper."
 msgstr ""
 
-#: includes/Admin.php:176
+#: includes/Admin.php:178
 msgid "If strokes are missing or there are extra marks in the preview, take another photo. Your original stays in the Media Library."
 msgstr ""
 
-#: includes/Admin.php:182
+#: includes/Admin.php:184
 msgid "Your authors"
 msgstr ""
 
-#: includes/Admin.php:191
+#: includes/Admin.php:193
 msgid "Name only"
 msgstr ""
 
-#: includes/Admin.php:191
+#: includes/Admin.php:193
 msgid "Has a signature"
 msgstr ""
 
-#: includes/Admin.php:196
+#: includes/Admin.php:198
 msgid "You have more authors. See everyone in Users"
 msgstr ""
 

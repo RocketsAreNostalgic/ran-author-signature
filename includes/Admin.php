@@ -46,6 +46,7 @@ final class Admin {
 			'slug'        => self::PAGE_SLUG,
 			'title'       => __( 'RAN Author Signature', 'ran-author-signature' ),
 			'short_title' => __( 'Author Signature', 'ran-author-signature' ),
+			'menu_title'  => __( 'RAN Apps', 'ran-author-signature' ),
 			'capability'  => 'edit_posts',
 			'callback'    => array( __CLASS__, 'render' ),
 			'parent'      => 'users.php',
@@ -87,6 +88,7 @@ final class Admin {
 
 		$url = RAN_AUTHOR_SIGNATURE_PLUGIN_URL . 'assets/';
 		wp_enqueue_style( 'ran-author-signature-shell', $url . 'ran-admin-shell.css', array(), RAN_AUTHOR_SIGNATURE_VERSION );
+		wp_enqueue_style( 'ran-author-signature-shell-transitions', $url . 'ran-admin-shell-transitions.css', array( 'ran-author-signature-shell' ), RAN_AUTHOR_SIGNATURE_VERSION );
 		wp_enqueue_style( 'ran-author-signature-ui', $url . 'ran-author-signature-ui.css', array(), RAN_AUTHOR_SIGNATURE_VERSION );
 		wp_enqueue_style( 'ran-author-signature-admin', $url . 'admin.css', array( 'ran-author-signature-shell', 'ran-author-signature-ui' ), RAN_AUTHOR_SIGNATURE_VERSION );
 	}

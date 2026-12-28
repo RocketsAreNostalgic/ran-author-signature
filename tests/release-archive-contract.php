@@ -19,6 +19,7 @@ $unused  = array(
 	'blocks/author-signature/render.php',
 );
 $needed  = array(
+	'assets/ran-admin-shell-transitions.css',
 	'blocks/author-signature/index.js',
 	'build/blocks/author-signature/render.php',
 );
