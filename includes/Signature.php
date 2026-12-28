@@ -25,7 +25,7 @@ final class Signature {
 	 *
 	 * @var list<string>
 	 */
-	public const IMAGE_TYPES = array( 'image/png', 'image/webp', 'image/jpeg' );
+	private const IMAGE_TYPES = array( 'image/png', 'image/webp', 'image/jpeg' );
 
 	/**
 	 * Width in pixels where there's no stylesheet. Matches style.css.
@@ -55,7 +55,7 @@ final class Signature {
 	 *
 	 * @return string Sign-off.
 	 */
-	public static function get_default_sign_off(): string {
+	private static function get_default_sign_off(): string {
 		return __( 'All the best,', 'ran-author-signature' );
 	}
 

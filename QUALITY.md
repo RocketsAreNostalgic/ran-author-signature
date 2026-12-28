@@ -34,7 +34,7 @@ php scripts/build-release.php --check
 ```
 
 - `composer check` and `pnpm check` also fail when a named function has no docblock, or a documented parameter has no type. JavaScript callbacks and object methods are exempt. A missing `@return` isn't caught, so check for it in review.
-- `pnpm check` lints both `package.json` files, every JavaScript file outside the ignored folders in `eslint.config.mjs`, and the block CSS, then checks formatting.
+- `pnpm check` lints both `package.json` files, every JavaScript file outside the ignored folders in `eslint.config.mjs`, and the block CSS, then checks formatting. It also checks that the generated card styles, `assets/ran-author-signature-ui.css` and the `.json` file beside it, match `@wordpress/ui`. Don't edit those two files. Run `pnpm run build:ui` and commit both.
 - `pnpm check:generated` runs `pnpm build` and `pnpm i18n:pot`, then fails if `build/blocks/` or `languages/ran-author-signature.pot` differs from Git.
 - `composer check` runs PHP syntax linting (`lint:syntax`) and PHPCS (`standards`) across source code, scripts, and tests, contract tests (`test`), and PHPStan level 5 (`analyze`) targeting PHP 8.0 across the entrypoint, `includes/`, source and generated block templates, scripts, and tests.
 - `php scripts/build-release.php --check` builds a temporary archive, validates every version mirror and the runtime allowlist in `release-include.txt`, and discards the file.
