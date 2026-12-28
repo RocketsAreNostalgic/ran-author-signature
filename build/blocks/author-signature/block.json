@@ -14,12 +14,12 @@
   "textdomain": "ran-author-signature",
   "usesContext": [
     "postId",
-    "postType"
+    "postType",
+    "queryId"
   ],
   "attributes": {
     "signOff": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "showName": {
       "type": "boolean",

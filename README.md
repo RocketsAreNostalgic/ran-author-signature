@@ -35,13 +35,15 @@ Until this plugin is listed in the WordPress.org Plugin Directory, updates arriv
 1. Open your **Profile**, which is under **Users** if you're an administrator, and find **Author Signature**. Write a sign-off and choose an image of your signature. If it's a photo or scan, press **Remove background**. Then save.
 2. Add the **Author Signature** block (`ran/author-signature`) to the end of a post.
 
+The block's **Sign-off** setting shows the one in the author's profile, and follows it if they change it later. Type something else to change it for that post, or clear it to leave it out. **Use the profile's sign-off** puts it back.
+
 In the classic editor, use the shortcode. This one changes the sign-off for a single post and prints the author's name below:
 
 ```text
 [ran_author_signature sign_off="See you there," show_name="yes"]
 ```
 
-Without `sign_off`, it uses the one in the author's profile. Add `match_text="no"` to show the ink in its own color.
+Without `sign_off`, it uses the one in the author's profile. Use `sign_off=""` to leave it out. Add `match_text="no"` to show the ink in its own color.
 
 ## Limits worth knowing first
 

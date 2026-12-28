@@ -46,7 +46,7 @@ msgstr ""
 #: includes/Admin.php:48
 #: includes/Admin.php:203
 #: includes/Profile.php:73
-#: blocks/author-signature/index.js:131
+#: blocks/author-signature/index.js:213
 msgid "Author Signature"
 msgstr ""
 
@@ -126,12 +126,16 @@ msgstr ""
 msgid "You have more authors. See everyone in Users"
 msgstr ""
 
+#: includes/Blocks.php:53
+msgid "Sign-off in the profile of the post’s author."
+msgstr ""
+
 #: includes/Profile.php:74
 msgid "Add the Author Signature block to a post and this is what readers see."
 msgstr ""
 
 #: includes/Profile.php:77
-#: blocks/author-signature/index.js:85
+#: blocks/author-signature/index.js:140
 msgid "Sign-off"
 msgstr ""
 
@@ -151,7 +155,7 @@ msgstr ""
 
 #. translators: %s: author's name.
 #: includes/Profile.php:93
-#: includes/Signature.php:137
+#: includes/Signature.php:136
 #: assets/profile.js:62
 #, php-format,js-format
 msgid "Signature of %s"
@@ -207,8 +211,8 @@ msgstr ""
 msgid "All the best,"
 msgstr ""
 
-#: includes/Signature.php:135
-#: blocks/author-signature/index.js:71
+#: includes/Signature.php:134
+#: blocks/author-signature/index.js:125
 msgid "Signature"
 msgstr ""
 
@@ -254,31 +258,63 @@ msgstr ""
 msgid "Image removed. Save your profile to keep this change."
 msgstr ""
 
+#: blocks/author-signature/index.js:51
+msgid "Used for every author."
+msgstr ""
+
+#: blocks/author-signature/index.js:52
+msgid "For this post only."
+msgstr ""
+
+#: blocks/author-signature/index.js:56
+msgid "No sign-off for any author."
+msgstr ""
+
+#: blocks/author-signature/index.js:57
+msgid "No sign-off in this post."
+msgstr ""
+
+#: blocks/author-signature/index.js:60
+msgid "From each author’s profile. Type one to use it for every author."
+msgstr ""
+
+#: blocks/author-signature/index.js:66
+msgid "From the author’s profile. It can’t be shown right now."
+msgstr ""
+
+#: blocks/author-signature/index.js:72
+msgid "From the author’s profile. Change it for this post, or clear it for none."
+msgstr ""
+
 #: blocks/author-signature/index.js:76
+msgid "The author’s profile has no sign-off. Type one for this post."
+msgstr ""
+
+#: blocks/author-signature/index.js:130
 msgid "Always the author of the post. To change it, change the author."
 msgstr ""
 
-#: blocks/author-signature/index.js:86
-msgid "For this post only. Leave it empty to use the one in the author’s profile."
+#: blocks/author-signature/index.js:168
+msgid "Use the profile’s sign-off"
 msgstr ""
 
-#: blocks/author-signature/index.js:95
+#: blocks/author-signature/index.js:177
 msgid "Print the name"
 msgstr ""
 
-#: blocks/author-signature/index.js:96
+#: blocks/author-signature/index.js:178
 msgid "Adds the author’s name under the signature."
 msgstr ""
 
-#: blocks/author-signature/index.js:105
+#: blocks/author-signature/index.js:187
 msgid "Match the text color"
 msgstr ""
 
-#: blocks/author-signature/index.js:109
+#: blocks/author-signature/index.js:191
 msgid "Keeps the signature readable on any background. Turn it off to show the ink in its own color."
 msgstr ""
 
-#: blocks/author-signature/index.js:132
+#: blocks/author-signature/index.js:214
 msgid "Shows the signature of each post’s author."
 msgstr ""
 

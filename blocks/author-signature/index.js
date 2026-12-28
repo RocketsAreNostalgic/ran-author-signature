@@ -6,6 +6,8 @@
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { registerBlockType } from '@wordpress/blocks';
 import {
+	BaseControl,
+	Button,
 	PanelBody,
 	Placeholder,
 	TextControl,
@@ -13,6 +15,7 @@ import {
 } from '@wordpress/components';
 import { store as coreStore } from '@wordpress/core-data';
 import { useSelect } from '@wordpress/data';
+import { useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import ServerSideRender from '@wordpress/server-side-render';
 
@@ -35,17 +38,66 @@ const icon = (
 );
 
 /**
+ * Say where the sign-off comes from, and what changing it does.
+ *
+ * @param {string=}  signOff        Sign-off saved in the block. Empty means none, and undefined means the profile's.
+ * @param {?string=} profileSignOff Sign-off in the author's profile, if it could be read.
+ * @param {boolean}  isShared       Whether the block appears in many posts, as in a template.
+ * @return {string} Help text.
+ */
+function getSignOffHelp(signOff, profileSignOff, isShared) {
+	if (signOff?.trim()) {
+		return isShared
+			? __('Used for every author.', 'ran-author-signature')
+			: __('For this post only.', 'ran-author-signature');
+	}
+	if (signOff !== undefined) {
+		return isShared
+			? __('No sign-off for any author.', 'ran-author-signature')
+			: __('No sign-off in this post.', 'ran-author-signature');
+	}
+	if (isShared) {
+		return __(
+			'From each author’s profile. Type one to use it for every author.',
+			'ran-author-signature'
+		);
+	}
+	if (typeof profileSignOff !== 'string') {
+		return __(
+			'From the author’s profile. It can’t be shown right now.',
+			'ran-author-signature'
+		);
+	}
+	return profileSignOff
+		? __(
+				'From the author’s profile. Change it for this post, or clear it for none.',
+				'ran-author-signature'
+			)
+		: __(
+				'The author’s profile has no sign-off. Type one for this post.',
+				'ran-author-signature'
+			);
+}
+
+/**
  * Show the signature and its settings.
  *
- * @param {Object}                                              props               Block props.
- * @param {{signOff: string, showName: boolean, tint: boolean}} props.attributes    Saved choices.
- * @param {Function}                                            props.setAttributes Saves choices.
- * @param {{postId?: number, postType?: string}}                props.context       Post the block is in.
+ * @param {Object}                                                        props               Block props.
+ * @param {{signOff?: string, showName: boolean, tint: boolean}}          props.attributes    Saved choices. Without `signOff`, it's the profile's.
+ * @param {Function}                                                      props.setAttributes Saves choices.
+ * @param {{postId?: number|string, postType?: string, queryId?: number}} props.context       Post the block is in.
  * @return {Element} Block preview and settings.
  */
-function Edit({ attributes, setAttributes, context: { postId, postType } }) {
+function Edit({
+	attributes,
+	setAttributes,
+	context: { postId, postType, queryId },
+}) {
 	const { signOff, showName, tint } = attributes;
-	const { authorName, savedAuthor } = useSelect(
+	const signOffRef = useRef();
+	// In a template or a list of posts, one setting covers posts by many authors.
+	const isShared = !postId || Number.isFinite(queryId);
+	const { authorName, savedAuthor, profileSignOff } = useSelect(
 		(select) => {
 			if (!postId) {
 				return {};
@@ -55,11 +107,13 @@ function Edit({ attributes, setAttributes, context: { postId, postType } }) {
 				select(coreStore);
 			const record = ['postType', postType, postId];
 			const author = getEditedEntityRecord(...record)?.author;
+			const saved = getEntityRecord(...record);
 
 			return {
 				authorName:
 					author && getUser(author, { context: 'view' })?.name,
-				savedAuthor: getEntityRecord(...record)?.author,
+				savedAuthor: saved?.author,
+				profileSignOff: saved?.ran_author_signature_sign_off,
 			};
 		},
 		[postId, postType]
@@ -82,14 +136,42 @@ function Edit({ attributes, setAttributes, context: { postId, postType } }) {
 					<TextControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
+						ref={signOffRef}
 						label={__('Sign-off', 'ran-author-signature')}
-						help={__(
-							'For this post only. Leave it empty to use the one in the author’s profile.',
-							'ran-author-signature'
-						)}
-						value={signOff}
+						help={getSignOffHelp(signOff, profileSignOff, isShared)}
+						value={
+							signOff ?? (isShared ? '' : (profileSignOff ?? ''))
+						}
+						// An empty field would look like no sign-off, so it can't be used until the profile's is known.
+						disabled={
+							signOff === undefined &&
+							!isShared &&
+							typeof profileSignOff !== 'string'
+						}
 						onChange={(value) => setAttributes({ signOff: value })}
 					/>
+					{signOff !== undefined && (
+						<BaseControl __nextHasNoMarginBottom>
+							<Button
+								size="small"
+								variant="secondary"
+								onClick={() => {
+									// WordPress undoes repeated changes to one setting together. The second, unchanged setting keeps this apart, so Undo brings the words back.
+									setAttributes({
+										signOff: undefined,
+										showName,
+									});
+									// This button is about to go, so keep the keyboard where the change is.
+									signOffRef.current.focus();
+								}}
+							>
+								{__(
+									'Use the profile’s sign-off',
+									'ran-author-signature'
+								)}
+							</Button>
+						</BaseControl>
+					)}
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={__('Print the name', 'ran-author-signature')}

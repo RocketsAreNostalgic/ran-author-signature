@@ -106,7 +106,7 @@ final class Signature {
 	 * A screen reader hears the author's name once: from the image when no name is printed, or from the printed name.
 	 *
 	 * @param int                                              $user_id Author.
-	 * @param array{signOff?:string,showName?:bool,tint?:bool} $options Choices made for this one signature.
+	 * @param array{signOff?:string,showName?:bool,tint?:bool} $options Choices made for this one signature. An empty `signOff` means none. Without it, the profile's is used.
 	 * @return string HTML without a wrapper, or an empty string if there is no such author.
 	 */
 	public static function render( int $user_id, array $options = array() ): string {
@@ -118,8 +118,7 @@ final class Signature {
 
 		$signature = self::get( $user_id );
 		$name      = '' !== $signature['name'] ? $signature['name'] : $user->display_name;
-		$sign_off  = trim( (string) ( $options['signOff'] ?? '' ) );
-		$sign_off  = '' !== $sign_off ? $sign_off : $signature['sign_off'];
+		$sign_off  = trim( (string) ( $options['signOff'] ?? $signature['sign_off'] ) );
 		// Otherwise WordPress runs any shortcode typed into a profile, even in posts that are already published.
 		$name      = str_replace( '[', '&#91;', $name );
 		$sign_off  = str_replace( '[', '&#91;', $sign_off );
