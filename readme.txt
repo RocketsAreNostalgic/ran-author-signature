@@ -117,7 +117,6 @@ The block's script is minified. Its readable source is in the plugin's `blocks` 
 * The signature now appears in emails and reader views too.
 * When you change a post's author and save, the editor now shows the new author's signature.
 * The preview in your profile no longer goes blank as you type if your image is on another domain.
-* Previews of a post's changes are now signed by its author, not by whoever made the changes.
 
 = 0.1.0 =
 * The first version, with the Author Signature block, a shortcode, and a sign-off and signature in each author's profile.
