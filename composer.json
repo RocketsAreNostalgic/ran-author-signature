@@ -44,7 +44,7 @@
 		"test": [
 			"bash tests/php-syntax-contract.sh",
 			"python3 tests/standards-contract.py",
-			"@php tests/release-changelog-contract.php"
+			"@php tests/release-archive-contract.php"
 		],
 		"admin-shell:check": "ran-admin-shell check --config=ran-admin-shell.json --immutable",
 		"admin-shell:sync": "ran-admin-shell sync --config=ran-admin-shell.json"
