@@ -38,48 +38,6 @@ const icon = (
 );
 
 /**
- * Say where the sign-off comes from, and what changing it does.
- *
- * @param {string=}  signOff        Sign-off saved in the block. Empty means none, and undefined means the profile's.
- * @param {?string=} profileSignOff Sign-off in the author's profile, if it could be read.
- * @param {boolean}  isShared       Whether the block appears in many posts, as in a template.
- * @return {string} Help text.
- */
-function getSignOffHelp(signOff, profileSignOff, isShared) {
-	if (signOff?.trim()) {
-		return isShared
-			? __('Used for every author.', 'ran-author-signature')
-			: __('For this post only.', 'ran-author-signature');
-	}
-	if (signOff !== undefined) {
-		return isShared
-			? __('No sign-off for any author.', 'ran-author-signature')
-			: __('No sign-off in this post.', 'ran-author-signature');
-	}
-	if (isShared) {
-		return __(
-			'From each author’s profile. Type one to use it for every author.',
-			'ran-author-signature'
-		);
-	}
-	if (typeof profileSignOff !== 'string') {
-		return __(
-			'From the author’s profile. It can’t be shown right now.',
-			'ran-author-signature'
-		);
-	}
-	return profileSignOff
-		? __(
-				'From the author’s profile. Change it for this post, or clear it for none.',
-				'ran-author-signature'
-			)
-		: __(
-				'The author’s profile has no sign-off. Type one for this post.',
-				'ran-author-signature'
-			);
-}
-
-/**
  * Show the signature and its settings.
  *
  * @param {Object}                                                        props               Block props.
@@ -118,6 +76,24 @@ function Edit({
 		},
 		[postId, postType]
 	);
+	const shownSignOff = signOff ?? (isShared ? '' : profileSignOff);
+	let signOffHelp = isShared
+		? __(
+				'From each author’s profile. Type one to use it for every author.',
+				'ran-author-signature'
+			)
+		: __(
+				'From the author’s profile. Change it here, or clear it for none.',
+				'ran-author-signature'
+			);
+	if (signOff !== undefined) {
+		signOffHelp = signOff.trim()
+			? __(
+					'Used here instead of the one in the author’s profile.',
+					'ran-author-signature'
+				)
+			: __('No sign-off here.', 'ran-author-signature');
+	}
 
 	return (
 		<>
@@ -138,16 +114,10 @@ function Edit({
 						__nextHasNoMarginBottom
 						ref={signOffRef}
 						label={__('Sign-off', 'ran-author-signature')}
-						help={getSignOffHelp(signOff, profileSignOff, isShared)}
-						value={
-							signOff ?? (isShared ? '' : (profileSignOff ?? ''))
-						}
-						// An empty field would look like no sign-off, so it can't be used until the profile's is known.
-						disabled={
-							signOff === undefined &&
-							!isShared &&
-							typeof profileSignOff !== 'string'
-						}
+						help={signOffHelp}
+						value={shownSignOff ?? ''}
+						// Until the profile's sign-off is known, an empty field would look like none.
+						disabled={typeof shownSignOff !== 'string'}
 						onChange={(value) => setAttributes({ signOff: value })}
 					/>
 					{signOff !== undefined && (
@@ -156,12 +126,8 @@ function Edit({
 								size="small"
 								variant="secondary"
 								onClick={() => {
-									// WordPress undoes repeated changes to one setting together. The second, unchanged setting keeps this apart, so Undo brings the words back.
-									setAttributes({
-										signOff: undefined,
-										showName,
-									});
-									// This button is about to go, so keep the keyboard where the change is.
+									setAttributes({ signOff: undefined });
+									// This button goes, so move the focus to the field.
 									signOffRef.current.focus();
 								}}
 							>

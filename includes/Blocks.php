@@ -41,7 +41,7 @@ final class Blocks {
 	 */
 	public static function register_rest_field(): void {
 		register_rest_field(
-			array_values( get_post_types( array( 'show_in_rest' => true ) ) ),
+			get_post_types( array( 'show_in_rest' => true ) ),
 			'ran_author_signature_sign_off',
 			array(
 				'get_callback' => static function ( array $post ): ?string {
