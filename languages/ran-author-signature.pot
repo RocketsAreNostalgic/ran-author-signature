@@ -159,7 +159,7 @@ msgstr ""
 
 #. translators: %s: author's name.
 #: includes/Profile.php:93
-#: includes/Signature.php:136
+#: includes/Signature.php:152
 #: assets/profile.js:62
 #, php-format,js-format
 msgid "Signature of %s"
@@ -211,11 +211,11 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: includes/Signature.php:59
+#: includes/Signature.php:65
 msgid "All the best,"
 msgstr ""
 
-#: includes/Signature.php:134
+#: includes/Signature.php:150
 #: blocks/author-signature/index.js:101
 msgid "Signature"
 msgstr ""
