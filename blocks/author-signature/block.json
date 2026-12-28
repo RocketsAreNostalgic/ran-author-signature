@@ -1,6 +1,6 @@
 {
 	"$schema": "https://schemas.wp.org/wp/6.8/block.json",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"apiVersion": 3,
 	"name": "ran/author-signature",
 	"title": "Author Signature",
