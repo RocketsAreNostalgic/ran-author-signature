@@ -489,10 +489,10 @@ class SignatureTest extends \WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_overview_works_wherever_the_menu_puts_it(): void {
-		unset( $GLOBALS['ran_apps_menu'] );
+		unset( $GLOBALS['ran_rocketsarenostalgic_apps_menu'] );
 		Admin::add_page();
-		$page = $GLOBALS['ran_apps_menu']['pages']['ran-author-signature'];
-		unset( $GLOBALS['ran_apps_menu'] );
+		$page = $GLOBALS['ran_rocketsarenostalgic_apps_menu']['pages']['ran-author-signature'];
+		unset( $GLOBALS['ran_rocketsarenostalgic_apps_menu'] );
 		$this->assertSame( array( 'users.php', 'edit_posts' ), array( $page['parent'], $page['capability'] ) );
 		$this->assertSame( admin_url( 'admin.php?page=ran-author-signature' ), Admin::get_url() );
 
